@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 from typing import Any
 
-from .models import Project, ProjectSpec
+from .artifacts import ArtifactStore
+from .models import Artifact, Project, ProjectSpec
 from .registry import CapabilityRegistry
 
 
@@ -18,6 +19,7 @@ class StudioRuntime:
         self.projects_dir.mkdir(parents=True, exist_ok=True)
         self.runs_dir.mkdir(parents=True, exist_ok=True)
         self.registry = registry or CapabilityRegistry()
+        self.artifact_store = ArtifactStore(self.root / "artifacts")
 
     def create_project(self, spec: ProjectSpec) -> Project:
         project = Project(spec=spec)
@@ -37,6 +39,19 @@ class StudioRuntime:
             raise ValueError("invalid project id")
         path = self.projects_dir / f"{project_id}.json"
         return Project.from_dict(json.loads(path.read_text(encoding="utf-8")))
+
+    def ingest_artifact(self, project_id: str, source: str | Path, *,
+                        kind: str, created_by: str,
+                        parent_artifact_ids: list[str] | None = None,
+                        metadata: dict[str, Any] | None = None) -> Artifact:
+        """Copy an output into durable studio storage and attach provenance."""
+        project = self.load_project(project_id)
+        artifact = self.artifact_store.ingest(
+            project, source, kind=kind, created_by=created_by,
+            parent_artifact_ids=parent_artifact_ids, metadata=metadata,
+        )
+        self.save_project(project)
+        return artifact
 
     def list_projects(self) -> list[dict[str, Any]]:
         items = []
