@@ -2,8 +2,11 @@
 
 This roadmap is outcome-based. A phase is complete only when its exit evidence exists.
 
-## Phase 0 — Foundation and discovery
-- [x] Establish product charter and architecture boundaries.
+## Phase 0 — Product foundation and discovery
+- [x] Establish product identity: a production-specialist studio, not a single content niche.
+- [x] Define films and series as the central ambition without excluding other audiovisual forms.
+- [x] Separate work form, subject/treatment, and creative language in the product model.
+- [x] Establish architecture boundaries.
 - [ ] Inspect target execution environment and constraints.
 - [ ] Audit the existing video factory's reusable capabilities and licenses.
 - [ ] Define representative benchmark projects and acceptance criteria.
@@ -12,7 +15,7 @@ This roadmap is outcome-based. A phase is complete only when its exit evidence e
 **Exit:** an evidence-backed architecture decision with measured trade-offs and no unverified framework commitment.
 
 ## Phase 1 — Minimal studio kernel
-- [ ] Project and brief model.
+- [ ] Project and brief model with composable work-form, treatment, and creative-language dimensions.
 - [ ] Capability contract and discovery registry.
 - [ ] Durable project/event history.
 - [ ] Basic coordinator with pause/resume and failure recovery.
@@ -20,16 +23,17 @@ This roadmap is outcome-based. A phase is complete only when its exit evidence e
 
 **Exit:** a project can be created, planned, executed through a mock or real adapter, interrupted, resumed, and reconstructed from its records.
 
-## Phase 2 — Creative collaboration
+## Phase 2 — Development, direction, and collaboration
+- [ ] Project development and creative-direction records.
 - [ ] Dynamic expertise selection.
 - [ ] Proposal, critique, disagreement, and revision records.
 - [ ] Comparative creative-direction evaluation.
-- [ ] Project-specific acceptance criteria.
+- [ ] Optional long-form series/season/episode structure and continuity records.
 
-**Exit:** a benchmark demonstrates that critique and revision measurably improve the delivered artifact or decision quality.
+**Exit:** benchmark evidence shows that critique and revision improve the delivered work or decision quality, and that the project model does not force unrelated formats into a single template.
 
 ## Phase 3 — Production capabilities
-- [ ] Integrate selected writing/research/audio/visual/3D/editing/rendering capabilities.
+- [ ] Integrate selected research, writing, audio, visual, live-action, 2D/3D, animation, editing, and rendering capabilities as justified by benchmarks.
 - [ ] Add resource-aware scheduling and isolation.
 - [ ] Validate end-to-end artifact inspection and delivery.
 
@@ -37,6 +41,7 @@ This roadmap is outcome-based. A phase is complete only when its exit evidence e
 
 ## Phase 4 — Memory and validated improvement
 - [ ] Project-scoped recall with provenance.
+- [ ] Continuity and production-bible support where appropriate.
 - [ ] Cross-project lessons with confidence and scope.
 - [ ] Experiment tracking and outcome comparisons.
 - [ ] Regression checks for previously validated capabilities.
