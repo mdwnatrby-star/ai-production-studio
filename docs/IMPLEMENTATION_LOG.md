@@ -49,3 +49,22 @@ Extend the runtime from synchronous capability invocation to recoverable product
 
 ### Verification boundary
 The changes and regression tests are committed. CI has not yet been observed, so no passing-test claim is made. The interrupted-run behavior is deliberately fail-closed: it exposes the incomplete run for explicit recovery rather than risking duplicate side effects. Concurrent workers still need a transactional claim/lock mechanism before parallel execution is safe.
+
+
+## 2026-11-29 — Director-led production workflow
+
+### Added
+- `src/studio/production.py`: editable production blueprint representing development/pre-production, production, post-production, release, and analysis.
+- Responsibility slots for idea/research, screenwriting, character design, pre-production sound, storyboard, production management, engine/animation, camera/movement, lighting, production sound, editing, effects/color, post sound/music, publishing, and analysis.
+- Explicit work-unit dependencies. Character design and pre-production sound branch from the script; the production plan integrates both required readiness paths.
+- Three formal gates: pre-production lock, production approval, and final release approval. The designated director role signs each gate; approval unlocks the next phase, while rework/rejection does not.
+- A feedback route that returns post-release findings to the next idea/research cycle.
+- `tests/test_production.py`: tests for branching, phase unlock, role enforcement, rework behavior, feedback routing, and cycle detection.
+- `docs/PRODUCTION_MODEL.md`: explains how to adapt the diagram without turning its role boxes into mandatory separate agents.
+- Public package exports for the production blueprint and gate contracts.
+
+### Design improvement
+The diagram is represented as structured, inspectable production data rather than a static illustration or a hard-coded roster of agents. Roles are capability slots and may be combined, omitted, or assigned to people, tools, or host agents according to the actual work. The workflow remains a reference configuration, not a universal template.
+
+### Verification boundary
+Files and tests are committed. The GitHub combined-status query for the latest commit returned no status entries; this is not evidence of a passing CI run. Tests have therefore not been claimed as passing. The blueprint validates identifiers, references, and cyclic dependencies in code; external rendering, publishing, and real host execution are not implied by this workflow model.
