@@ -125,3 +125,25 @@ def test_interrupted_running_record_is_not_reexecuted(tmp_path):
     }))
     with pytest.raises(RuntimeError, match="inspect or recover"):
         runtime.run(project.id, "writing.draft", inputs, idempotency_key="crash")
+
+
+def test_artifact_ingestion_is_content_addressed_and_records_lineage(tmp_path):
+    from studio.models import Artifact
+    source = tmp_path / "voice.wav"
+    source.write_bytes(b"sample-audio")
+    runtime = StudioRuntime(tmp_path / "studio")
+    project = runtime.create_project(ProjectSpec(
+        title="Sound", form="documentary", treatment="interview",
+        creative_language="audio-led",
+    ))
+    first = runtime.ingest_artifact(project.id, source, kind="audio",
+                                    created_by="host-agent")
+    second = runtime.ingest_artifact(project.id, source, kind="audio",
+                                     created_by="host-agent",
+                                     parent_artifact_ids=[first.sha256])
+    assert first.sha256 == second.sha256
+    assert first.uri == second.uri
+    assert (tmp_path / "studio" / "artifacts" / first.uri).read_bytes() == b"sample-audio"
+    saved = runtime.load_project(project.id)
+    assert len(saved.artifacts) == 2
+    assert saved.artifacts[1].metadata["parent_artifact_ids"] == [first.sha256]
