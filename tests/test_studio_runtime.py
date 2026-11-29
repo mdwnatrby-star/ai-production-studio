@@ -74,3 +74,54 @@ def test_failed_capability_is_recorded_and_replayed(tmp_path):
     assert result["status"] == "failed"
     assert result["message"] == "renderer offline"
     assert runtime.run(project.id, "render.preview", {}, idempotency_key="one") == result
+
+
+def test_capability_input_schema_is_enforced(tmp_path):
+    calls = []
+    runtime = StudioRuntime(tmp_path, build_registry(calls))
+    project = runtime.create_project(ProjectSpec(
+        title="Validation", form="film", treatment="documentary",
+        creative_language="live action",
+    ))
+    import pytest
+    with pytest.raises(ValueError, match="missing required"):
+        runtime.run(project.id, "writing.draft", {}, idempotency_key="invalid")
+    assert calls == []
+
+
+def test_idempotency_key_cannot_alias_different_inputs(tmp_path):
+    import pytest
+    runtime = StudioRuntime(tmp_path, build_registry([]))
+    project = runtime.create_project(ProjectSpec(
+        title="Identity", form="film", treatment="essay",
+        creative_language="animation",
+    ))
+    runtime.run(project.id, "writing.draft", {"topic": "ocean"},
+                idempotency_key="same-key")
+    with pytest.raises(ValueError, match="different inputs"):
+        runtime.run(project.id, "writing.draft", {"topic": "mountain"},
+                    idempotency_key="same-key")
+
+
+def test_interrupted_running_record_is_not_reexecuted(tmp_path):
+    import pytest
+    runtime = StudioRuntime(tmp_path, build_registry([]))
+    project = runtime.create_project(ProjectSpec(
+        title="Recovery", form="episode", treatment="investigation",
+        creative_language="mixed media",
+    ))
+    import hashlib
+    run_id = hashlib.sha256(
+        f"{project.id}:writing.draft:crash".encode()
+    ).hexdigest()
+    inputs = {"topic": "recovery"}
+    canonical = json.dumps(inputs, sort_keys=True, ensure_ascii=False,
+                           separators=(",", ":"))
+    digest = hashlib.sha256(canonical.encode()).hexdigest()
+    (tmp_path / "runs" / f"{run_id}.json").write_text(json.dumps({
+        "run_id": run_id, "project_id": project.id,
+        "capability_id": "writing.draft", "input_sha256": digest,
+        "status": "running", "checkpoint": "started",
+    }))
+    with pytest.raises(RuntimeError, match="inspect or recover"):
+        runtime.run(project.id, "writing.draft", inputs, idempotency_key="crash")
