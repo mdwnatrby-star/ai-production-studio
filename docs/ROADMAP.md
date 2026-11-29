@@ -9,8 +9,8 @@ This roadmap is outcome-based. A phase is complete only when its exit evidence e
 - [x] Establish architecture boundaries.
 - [ ] Inspect target execution environment and constraints.
 - [ ] Audit the existing video factory's reusable capabilities and licenses.
-- [ ] Define representative benchmark projects and acceptance criteria.
-- [ ] Compare orchestration, persistence, memory, and interoperability candidates.
+- [x] Define representative benchmark projects and acceptance criteria (`docs/BENCHMARK_PROTOCOL.md`).
+- [x] Complete an initial documented candidate screen (`docs/TECHNICAL_RESEARCH.md`); runtime comparison remains pending.
 
 **Exit:** an evidence-backed architecture decision with measured trade-offs and no unverified framework commitment.
 
