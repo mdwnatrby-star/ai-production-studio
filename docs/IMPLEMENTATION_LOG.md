@@ -34,3 +34,18 @@ This entry records committed implementation, not proposed work.
 
 ### Next implementation target
 Extend the runtime from synchronous capability invocation to recoverable production runs with explicit states, checkpoints, and durable artifact provenance; then prove host portability using two independent host adapters against the same project store.
+
+
+## 2026-11-29 — Runtime integrity and artifact lineage
+
+### Added and corrected
+- Capability invocation now validates input objects against a documented JSON-Schema subset (types, required fields, properties, enums, and array bounds) before handlers execute.
+- Handler return values and capability result shapes are checked at the boundary.
+- Idempotency keys are now bound to a canonical SHA-256 digest of the inputs. Reusing a key with different inputs is rejected rather than incorrectly replaying an unrelated result.
+- Runs are persisted as `running` before handler execution. A process interruption therefore leaves an explicit recoverable/inspectable state; the runtime refuses to silently execute that handler again.
+- Added a content-addressed artifact store. It copies outputs into studio-owned project storage, verifies SHA-256 after copying, deduplicates identical content, and records creator, media type, and parent artifact IDs.
+- Integrated artifact ingestion into `StudioRuntime` and exported `ArtifactStore` from the package API.
+- Added regression tests for schema rejection, idempotency-key input mismatch, and interrupted-run handling.
+
+### Verification boundary
+The changes and regression tests are committed. CI has not yet been observed, so no passing-test claim is made. The interrupted-run behavior is deliberately fail-closed: it exposes the incomplete run for explicit recovery rather than risking duplicate side effects. Concurrent workers still need a transactional claim/lock mechanism before parallel execution is safe.
