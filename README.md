@@ -46,7 +46,7 @@ The existing `mdwnatrby-star/videofactory` repository is a potential source of r
 
 ## Current status
 
-The initial product charter and architecture boundaries are documented. No production runtime, agent framework, or rendering stack is selected yet. This repository does not yet constitute a functioning production studio.
+The initial executable kernel now exists: portable project records, a capability contract/registry, a small host-callable runtime, idempotency-keyed execution records, a CLI discovery surface, and an automated test workflow. This is an early foundation—not yet a complete production studio: pause/resume, durable artifact/provenance management, creative collaboration, real production adapters, and host-to-host integration remain future work.
 
 ## Documentation
 
