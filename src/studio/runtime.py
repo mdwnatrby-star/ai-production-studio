@@ -33,6 +33,8 @@ class StudioRuntime:
         return path
 
     def load_project(self, project_id: str) -> Project:
+        if not project_id or Path(project_id).name != project_id:
+            raise ValueError("invalid project id")
         path = self.projects_dir / f"{project_id}.json"
         return Project.from_dict(json.loads(path.read_text(encoding="utf-8")))
 
@@ -46,30 +48,48 @@ class StudioRuntime:
 
     def run(self, project_id: str, capability_id: str,
             inputs: dict[str, Any], *, idempotency_key: str) -> dict[str, Any]:
-        """Replay a completed run for the same key; persist outcomes for recovery."""
-        if not idempotency_key.strip():
+        """Replay identical requests; reject key reuse with different inputs."""
+        if not isinstance(idempotency_key, str) or not idempotency_key.strip():
             raise ValueError("idempotency_key is required")
         project = self.load_project(project_id)
+        # Validate before creating a durable run record.
+        capability = self.registry.get(capability_id)
+        from .registry import validate_inputs
+        validate_inputs(capability.input_schema, inputs)
+        canonical_inputs = json.dumps(inputs, sort_keys=True, ensure_ascii=False,
+                                      separators=(",", ":"), allow_nan=False)
+        input_hash = hashlib.sha256(canonical_inputs.encode("utf-8")).hexdigest()
         key_material = f"{project_id}:{capability_id}:{idempotency_key}".encode()
         run_id = hashlib.sha256(key_material).hexdigest()
         run_path = self.runs_dir / f"{run_id}.json"
         if run_path.exists():
-            return json.loads(run_path.read_text(encoding="utf-8"))
+            existing = json.loads(run_path.read_text(encoding="utf-8"))
+            if existing.get("input_sha256") != input_hash:
+                raise ValueError("idempotency_key was already used with different inputs")
+            if existing.get("status") in {"succeeded", "failed", "needs_input"}:
+                return existing
+            # An interrupted run is visible and is never silently replayed.
+            raise RuntimeError(
+                f"run {run_id} is {existing.get('status', 'unknown')}; inspect or recover it explicitly"
+            )
 
+        record = {"run_id": run_id, "project_id": project_id,
+                  "capability_id": capability_id, "input_sha256": input_hash,
+                  "status": "running", "output": {}, "artifacts": [],
+                  "message": "", "checkpoint": "started"}
+        self._atomic_json(run_path, record)
         project.record("capability.started", capability_id=capability_id,
-                       run_id=run_id)
+                       run_id=run_id, input_sha256=input_hash)
         self.save_project(project)
         try:
             result = self.registry.invoke(capability_id, inputs,
                                           {"project_id": project_id, "run_id": run_id})
-            record = {"run_id": run_id, "project_id": project_id,
-                      "capability_id": capability_id, "status": result.status,
-                      "output": result.output, "artifacts": result.artifacts,
-                      "message": result.message}
+            record.update(status=result.status, output=result.output,
+                          artifacts=result.artifacts, message=result.message,
+                          checkpoint="completed")
         except Exception as exc:
-            record = {"run_id": run_id, "project_id": project_id,
-                      "capability_id": capability_id, "status": "failed",
-                      "output": {}, "artifacts": [], "message": str(exc)}
+            record.update(status="failed", message=f"{type(exc).__name__}: {exc}",
+                          checkpoint="failed")
         self._atomic_json(run_path, record)
         project = self.load_project(project_id)
         project.record("capability.finished", run_id=run_id,
@@ -80,6 +100,6 @@ class StudioRuntime:
     @staticmethod
     def _atomic_json(path: Path, value: dict[str, Any]) -> None:
         temporary = path.with_suffix(path.suffix + ".tmp")
-        temporary.write_text(json.dumps(value, indent=2, ensure_ascii=False),
-                             encoding="utf-8")
+        temporary.write_text(json.dumps(value, indent=2, ensure_ascii=False,
+                                        allow_nan=False), encoding="utf-8")
         temporary.replace(path)
