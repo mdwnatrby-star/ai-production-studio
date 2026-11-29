@@ -46,12 +46,12 @@ The existing `mdwnatrby-star/videofactory` repository is a potential source of r
 
 ## Current status
 
-The initial executable kernel now exists: portable project records, a capability contract/registry, a small host-callable runtime, idempotency-keyed execution records, schema-validated capability calls, interruption-aware run records, content-addressed artifact ingestion with checksums and parent provenance, a CLI discovery surface, and an automated test workflow. This is an early foundation—not yet a complete production studio: automatic recovery of interrupted handlers, concurrency-safe run claims, creative collaboration, real production adapters, and host-to-host integration remain future work.
+The initial executable kernel now exists: portable project records, a capability contract/registry, a small host-callable runtime, idempotency-keyed execution records, schema-validated capability calls, interruption-aware run records, content-addressed artifact ingestion with checksums and parent provenance, a CLI discovery surface, an automated test workflow, and a director-led production blueprint with explicit work dependencies, approval gates, and a post-release feedback route. The reference workflow is adaptable: role slots are not mandatory separate agents. This is an early foundation—not yet a complete production studio: automatic recovery of interrupted handlers, concurrency-safe run claims, real production adapters, creative critique/revision records, and host-to-host integration remain future work.
 
 ## Documentation
 
 - [Studio vision](docs/VISION.md)
 - [Architecture principles and candidate shape](docs/ARCHITECTURE.md)
 - [Decision record 0001: architecture boundaries](docs/decisions/0001-architecture-boundaries.md)
-- [Roadmap](docs/ROADMAP.md)
+- [Roadmap](docs/ROADMAP.md)\n- [Director-led production model](docs/PRODUCTION_MODEL.md)
 - [Evidence and evaluation policy](docs/EVALUATION.md)
