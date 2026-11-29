@@ -8,7 +8,7 @@ This roadmap is outcome-based. A phase is complete only when its exit evidence e
 - [x] Separate work form, subject/treatment, and creative language in the product model.
 - [x] Establish architecture boundaries.
 - [ ] Inspect target execution environment and constraints.
-- [ ] Audit the existing video factory's reusable capabilities and licenses.
+- [ ] Complete the legacy factory audit (initial partial audit recorded in `docs/REUSE_AUDIT.md`; full source/dependency/license review remains open).
 - [x] Define representative benchmark projects and acceptance criteria (`docs/BENCHMARK_PROTOCOL.md`).
 - [x] Complete an initial documented candidate screen (`docs/TECHNICAL_RESEARCH.md`); runtime comparison remains pending.
 
