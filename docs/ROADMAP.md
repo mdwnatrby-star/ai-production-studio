@@ -15,13 +15,13 @@ This roadmap is outcome-based. A phase is complete only when its exit evidence e
 **Exit:** an evidence-backed architecture decision with measured trade-offs and no unverified framework commitment.
 
 ## Phase 1 — Minimal studio kernel
-- [ ] Project and brief model with composable work-form, treatment, and creative-language dimensions.
-- [ ] Capability contract and discovery registry.
-- [ ] Durable project/event history.
-- [ ] Basic coordinator with pause/resume and failure recovery.
-- [ ] Artifact and provenance registry.
+- [x] Project and brief model with independent work-form, treatment, and creative-language dimensions plus open metadata.
+- [x] Versioned capability description, input contract, discovery registry, and invocation boundary.
+- [x] Durable project records and append-style production events, persisted as portable JSON.
+- [ ] Basic coordinator with pause/resume and failure recovery. (Initial synchronous execution and failure recording exist; pause/resume is not implemented.)
+- [ ] Artifact and provenance registry. (Artifact domain records exist; durable artifact storage, checksums, and provenance resolution are not implemented.)
 
-**Exit:** a project can be created, planned, executed through a mock or real adapter, interrupted, resumed, and reconstructed from its records.
+**Exit:** a project can be created, planned, executed through a mock or real adapter, interrupted, resumed, and reconstructed from its records. The first kernel slice now covers project creation/reconstruction and mock capability execution; interruption/resume and full artifact provenance remain outstanding.
 
 ## Phase 2 — Development, direction, and collaboration
 - [ ] Project development and creative-direction records.
