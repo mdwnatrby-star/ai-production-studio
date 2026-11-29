@@ -93,7 +93,11 @@ class CapabilityRegistry:
             raise ValueError("capability id and version must not be empty")
         if capability.id in self._items:
             raise ValueError(f"capability already registered: {capability.id}")
-        validate_inputs(capability.input_schema, {})
+        if not isinstance(capability.input_schema, dict):
+            raise TypeError("capability input_schema must be a JSON Schema object")
+        schema_type = capability.input_schema.get("type")
+        if schema_type is not None and schema_type not in _JSON_TYPES:
+            raise ValueError(f"unsupported capability input schema type: {schema_type}")
         self._items[capability.id] = capability
 
     def get(self, capability_id: str) -> Capability:
