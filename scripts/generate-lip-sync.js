@@ -14,6 +14,7 @@ if(!Number.isFinite(fps)||fps<=0||!Number.isFinite(offsetSeconds)){
  console.error("fps must be positive and offsetSeconds must be finite.");process.exit(2);
 }
 try{await access(audio);}catch{console.error(`Audio file not found: ${audio}`);process.exit(2);}
+await mkdir(dirname(output),{recursive:true});
 const binary=process.env.RHUBARB_BIN||"rhubarb";
 const args=["--exportFormat","json","--output",output+".rhubarb.json","--quiet"];
 if(dialogArg){const dialog=resolve(dialogArg);try{await access(dialog);}catch{console.error(`Dialog file not found: ${dialog}`);process.exit(2);}args.push("--dialogFile",dialog);}
@@ -24,7 +25,6 @@ if(run.status!==0){console.error(run.stderr||run.stdout||`Rhubarb exited with co
 try{
  const raw=JSON.parse(await readFile(output+".rhubarb.json","utf8"));
  const keys=rhubarbToVisemeKeys(raw,{fps,offsetSeconds});
- await mkdir(dirname(output),{recursive:true});
  await writeFile(output,JSON.stringify({schemaVersion:1,sourceAudio:audio,fps,offsetSeconds,durationSeconds:raw.metadata?.duration??null,keys},null,2)+"\n");
  console.log(`Generated ${keys.length} viseme keys: ${output}`);
 }catch(error){console.error(`Invalid Rhubarb output: ${error.message}`);process.exit(1);}
