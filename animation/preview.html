@@ -17,6 +17,7 @@ main{max-width:1000px;margin:24px auto;padding:20px}h1{font-size:24px;margin:0 0
 <script type="module">
 import {evaluateClip} from "../src/engine/timeline.js";
 import {applyCharacterPose} from "../src/engine/svg-rig.js";
+import {applyFaceState} from "../src/engine/expressions.js";
 const [clip,maleRig,femaleRig]=await Promise.all([
  fetch("./clips/meet-and-wave.json").then(r=>r.json()),
  fetch("../characters/male/rig/rig.json").then(r=>r.json()),
@@ -29,7 +30,7 @@ const [maleSvg,femaleSvg]=await Promise.all([
 ]);
 const scrub=document.getElementById("scrub"),readout=document.getElementById("readout"),button=document.getElementById("play");
 let frame=0,playing=true,last=performance.now(),acc=0;
-function draw(f){const state=evaluateClip(clip,f).characters;applyCharacterPose(maleSvg,maleRig,state.male||{});applyCharacterPose(femaleSvg,femaleRig,state.female||{});scrub.value=f;readout.textContent=f+" / "+(clip.durationInFrames-1);}
+function draw(f){const state=evaluateClip(clip,f).characters;applyCharacterPose(maleSvg,maleRig,state.male||{});applyCharacterPose(femaleSvg,femaleRig,state.female||{});applyFaceState(maleSvg,state.male?.face||{});applyFaceState(femaleSvg,state.female?.face||{});scrub.value=f;readout.textContent=f+" / "+(clip.durationInFrames-1);}
 function tick(now){if(playing){acc+=(now-last);while(acc>=1000/clip.fps){frame=(frame+1)%clip.durationInFrames;acc-=1000/clip.fps;}draw(frame);}last=now;requestAnimationFrame(tick);}
 button.addEventListener("click",()=>{playing=!playing;button.textContent=playing?"Pause":"Play";last=performance.now();});
 scrub.addEventListener("input",()=>{frame=Number(scrub.value);draw(frame);});

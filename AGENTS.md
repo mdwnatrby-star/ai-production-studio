@@ -1,22 +1,22 @@
 # AGENTS.md
 
-Purpose: build and operate a reusable two-character cartoon system, from original character art to deterministic animation clips and rendered vertical scenes.
+Purpose: build and operate a reusable two-character cartoon system, from original vector artwork to deterministic animation and vertical video.
 
 ## Implemented path
-1. Character design: `characters/<id>/design/character.svg`.
-2. Rig: `characters/<id>/rig/rig.json`.
-3. Expression and pose specifications: `characters/<id>/expressions/`, `poses/`.
-4. Animation data: `animation/clips/*.json`.
-5. Frame evaluation and SVG application: `src/engine/`.
-6. Preview and QA: `animation/preview.html`, `tests/`.
-7. Future scene, camera, sound, Remotion export and platform packaging: `scenes/`, `camera/`, `rendering/`, `outputs/`.
+1. Canonical SVG artwork: `characters/<id>/design/character.svg`.
+2. Hierarchical rig and IK chains: `characters/<id>/rig/rig.json`.
+3. Face art and expression/viseme states: `characters/<id>/expressions/` and SVG `data-expression` / `data-viseme` groups.
+4. Keyframe clips and deterministic secondary motion: `animation/clips/`, `src/engine/timeline.js`, `src/engine/spring.js`.
+5. IK solver and SVG pose application: `src/engine/ik.js`, `src/engine/svg-rig.js`.
+6. Browser preview and tests: `animation/preview.html`, `tests/`.
+7. Remotion composition and export: `src/remotion/`, `scripts/sync-remotion-assets.js`.
 
 ## Rules
-1. Preserve the canonical SVG character identities; do not regenerate or redraw them to solve a motion bug.
-2. Work on one engineering stage at a time; inspect the relevant skill and source files before editing.
-3. Animation evaluation must be deterministic: exact clip + exact frame = exact pose. No random values or wall-clock timing in the evaluator.
-4. Keep art geometry, rig data, animation clips and rendering adapters separate.
-5. Every joint target must exist in the SVG; every parent must exist in the rig; validate pivots, limits and clip references.
-6. Do not claim IK, mesh skinning, lip sync, facial animation, physics, Remotion rendering or production readiness until implemented and tested.
-7. Never invent character names, personalities, relationships or backstories. Visual design does not establish biography.
-8. Prefer free, local, license-verified tools. A public repository without an explicit license is research material only, not reusable source code.
+1. Preserve canonical character identities; do not regenerate the art to solve a rig or motion bug.
+2. Keep art, rig, clips, face state, physics and rendering adapters separate.
+3. Exact clip + exact frame must yield the same pose. No randomness or wall-clock time in evaluation.
+4. Every rig target and parent must resolve; every IK chain must name valid joints and have measured rest geometry.
+5. Do not claim mesh deformation, automatic lip sync, full contact physics or successful MP4 rendering until implemented and tested.
+6. Inspect rendered frames at phone size; passing unit tests alone is not visual QA.
+7. Never invent character names, personalities, relationships or backstories.
+8. Prefer free local tools and verify licensing before reuse.

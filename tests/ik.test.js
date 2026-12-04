@@ -1,0 +1,4 @@
+import test from "node:test";import assert from "node:assert/strict";import {solveTwoBoneIK} from "../src/engine/ik.js";
+test("two-bone IK reaches a reachable target",()=>{const r=solveTwoBoneIK({root:{x:0,y:0},target:{x:150,y:80},length1:100,length2:100});assert.ok(Math.abs(Math.hypot(r.reached.x,r.reached.y)-Math.hypot(150,80))<1e-6);assert.ok(Number.isFinite(r.shoulder)&&Number.isFinite(r.elbow));});
+test("unreachable targets clamp to the chain reach",()=>{const r=solveTwoBoneIK({root:{x:0,y:0},target:{x:500,y:0},length1:100,length2:80});assert.equal(r.clamped,true);assert.ok(Math.hypot(r.reached.x,r.reached.y)<180);});
+test("zero-length and invalid chains are rejected",()=>{assert.throws(()=>solveTwoBoneIK({root:{x:0,y:0},target:{x:0,y:0},length1:10,length2:10}));assert.throws(()=>solveTwoBoneIK({root:{x:0,y:0},target:{x:2,y:2},length1:0,length2:10}));});
