@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Two-character engine — animation preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111827;color:#f8fafc;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1000px;margin:24px auto;padding:20px}h1{font-size:24px;margin:0 0 6px}.muted{color:#aab6c8;margin:0 0 18px}
+.stage{height:min(70vh,680px);min-height:420px;background:linear-gradient(#e8eaf2 0 70%,#d2d8e4 70%);border-radius:18px;display:flex;align-items:flex-end;justify-content:space-evenly;overflow:hidden;padding:12px 8% 0}
+.actor{height:100%;width:42%;display:flex;align-items:flex-end;justify-content:center}.actor svg{height:100%;max-width:100%;overflow:visible}
+.controls{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}.controls button{background:#26364f;color:white;border:1px solid #64748b;border-radius:9px;padding:9px 16px;font:inherit}.controls input{flex:1;min-width:160px}.readout{color:#cbd5e1;min-width:90px}
+</style></head>
+<body><main>
+<h1>Two-character engine</h1><p class="muted">Deterministic SVG rig preview · Meet and wave · 30 fps</p>
+<div class="stage"><div class="actor" id="male"></div><div class="actor" id="female"></div></div>
+<div class="controls"><button id="play">Pause</button><input id="scrub" type="range" min="0" max="149" value="0"><span class="readout" id="readout">0 / 149</span></div>
+<p class="muted">Serve the repository root over HTTP, then open <code>/animation/preview.html</code>. This preview uses no external assets or paid services.</p>
+</main>
+<script type="module">
+import {evaluateClip} from "../src/engine/timeline.js";
+import {applyCharacterPose} from "../src/engine/svg-rig.js";
+const [clip,maleRig,femaleRig]=await Promise.all([
+ fetch("./clips/meet-and-wave.json").then(r=>r.json()),
+ fetch("../characters/male/rig/rig.json").then(r=>r.json()),
+ fetch("../characters/female/rig/rig.json").then(r=>r.json())
+]);
+async function loadSvg(path,id){const markup=await fetch(path).then(r=>r.text());const doc=new DOMParser().parseFromString(markup,"image/svg+xml");const svg=document.importNode(doc.documentElement,true);document.getElementById(id).append(svg);return svg;}
+const [maleSvg,femaleSvg]=await Promise.all([
+ loadSvg("../characters/male/design/character.svg","male"),
+ loadSvg("../characters/female/design/character.svg","female")
+]);
+const scrub=document.getElementById("scrub"),readout=document.getElementById("readout"),button=document.getElementById("play");
+let frame=0,playing=true,last=performance.now(),acc=0;
+function draw(f){const state=evaluateClip(clip,f).characters;applyCharacterPose(maleSvg,maleRig,state.male||{});applyCharacterPose(femaleSvg,femaleRig,state.female||{});scrub.value=f;readout.textContent=f+" / "+(clip.durationInFrames-1);}
+function tick(now){if(playing){acc+=(now-last);while(acc>=1000/clip.fps){frame=(frame+1)%clip.durationInFrames;acc-=1000/clip.fps;}draw(frame);}last=now;requestAnimationFrame(tick);}
+button.addEventListener("click",()=>{playing=!playing;button.textContent=playing?"Pause":"Play";last=performance.now();});
+scrub.addEventListener("input",()=>{frame=Number(scrub.value);draw(frame);});
+draw(0);requestAnimationFrame(tick);
+</script></body></html>

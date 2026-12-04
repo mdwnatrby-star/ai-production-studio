@@ -1,20 +1,16 @@
 ---
 name: 04-animate-clip
-description: Use when making one character perform one action.
+description: Author a deterministic keyframed action for one or both rigged characters.
 ---
-
 ## Input
-poses, rig, templates/clip.template.json
+Character rigs and animation/clips/*.json.
 
 ## Steps
-1. Write the action in one line at the top of the clip (what happens, how long).
-2. Key the main poses: start, peak, end.
-3. Add in-betweens and easing.
-4. For loops, make the last frame equal the first.
-5. Render a preview of the clip alone and watch it.
-
-## Output
-animation/<character>-<action>
+1. Define the action and its duration in frames at a declared fps.
+2. Key the acting beats: anticipation, main action, follow-through and settle.
+3. Use easing on destination keys; keep secondary motion subordinate to the main action.
+4. Preview the exact clip at phone size and inspect start, middle, contact/peak and end frames.
+5. Fix the rig or clip at the stage that caused the defect.
 
 ## Done when
-The action reads clearly in the preview; no snapping at start or end.
+The action reads clearly, no joint detaches, and identical frame requests produce identical poses.

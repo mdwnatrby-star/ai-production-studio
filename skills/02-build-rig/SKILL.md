@@ -1,19 +1,16 @@
 ---
 name: 02-build-rig
-description: Use when turning a finished design into a movable rig.
+description: Build a hierarchical cut-out rig for an existing SVG character.
 ---
-
 ## Input
-design/design.md parts list
+Canonical SVG and character profile.
 
 ## Steps
-1. Name joints from the parts list. Use the same joint names for both characters so clips can transfer.
-2. Set parent-child hierarchy and pivot points.
-3. Set rotation limits per joint in rig/rig.md.
-4. Move every joint through its range and look for parts tearing or detaching.
-
-## Output
-characters/<id>/rig/
+1. Inspect the SVG IDs and their local coordinate origins.
+2. Define semantic joints, pivots, parent relationships and safe rotation limits in rig.json.
+3. Ensure child pivots follow parent rotations in the frame evaluator.
+4. Verify all targets and parent references exist.
+5. Test idle and one extreme pose without disconnected limbs.
 
 ## Done when
-Every joint moves through its limits without breaking; joint names match the other character.
+Every rig target exists, every parent resolves, and the character moves without parts detaching.

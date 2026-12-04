@@ -1,0 +1,18 @@
+{
+  "id": "meet-and-wave",
+  "title": "Meet and wave",
+  "fps": 30,
+  "durationInFrames": 150,
+  "loop": false,
+  "description": "A short two-character greeting. The male character raises and waves his right arm; the female character reacts with a small head turn and a welcoming hand gesture.",
+  "tracks": [
+    {"target":"male.root","property":"y","keys":[{"frame":0,"value":0},{"frame":12,"value":-8,"easing":"easeOut"},{"frame":28,"value":0,"easing":"easeInOut"},{"frame":149,"value":0}]},
+    {"target":"male.head","property":"rotation","keys":[{"frame":0,"value":0},{"frame":18,"value":-5,"easing":"easeInOut"},{"frame":34,"value":3,"easing":"easeInOut"},{"frame":50,"value":0,"easing":"easeInOut"}]},
+    {"target":"male.armRight","property":"rotation","keys":[{"frame":0,"value":4},{"frame":22,"value":-78,"easing":"easeOut"},{"frame":42,"value":-92,"easing":"easeInOut"},{"frame":54,"value":-65,"easing":"easeInOut"},{"frame":66,"value":-94,"easing":"easeInOut"},{"frame":78,"value":-65,"easing":"easeInOut"},{"frame":90,"value":-92,"easing":"easeInOut"},{"frame":110,"value":4,"easing":"easeInOut"}]},
+    {"target":"male.forearmRight","property":"rotation","keys":[{"frame":0,"value":-5},{"frame":22,"value":-42,"easing":"easeOut"},{"frame":42,"value":-58,"easing":"easeInOut"},{"frame":54,"value":-25,"easing":"easeInOut"},{"frame":66,"value":-58,"easing":"easeInOut"},{"frame":78,"value":-25,"easing":"easeInOut"},{"frame":90,"value":-58,"easing":"easeInOut"},{"frame":110,"value":-5,"easing":"easeInOut"}]},
+    {"target":"female.head","property":"rotation","keys":[{"frame":0,"value":0},{"frame":24,"value":-7,"easing":"easeOut"},{"frame":52,"value":-2,"easing":"easeInOut"},{"frame":90,"value":0,"easing":"easeInOut"}]},
+    {"target":"female.ponytail","property":"rotation","keys":[{"frame":0,"value":0},{"frame":24,"value":-12,"easing":"easeOut"},{"frame":42,"value":7,"easing":"easeInOut"},{"frame":62,"value":-5,"easing":"easeInOut"},{"frame":88,"value":0,"easing":"easeInOut"}]},
+    {"target":"female.armRight","property":"rotation","keys":[{"frame":0,"value":4},{"frame":54,"value":-46,"easing":"easeOut"},{"frame":78,"value":-53,"easing":"easeInOut"},{"frame":105,"value":4,"easing":"easeInOut"}]},
+    {"target":"female.forearmRight","property":"rotation","keys":[{"frame":0,"value":-5},{"frame":54,"value":-22,"easing":"easeOut"},{"frame":78,"value":-8,"easing":"easeInOut"},{"frame":105,"value":-5,"easing":"easeInOut"}]}
+  ]
+}
