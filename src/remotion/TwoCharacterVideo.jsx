@@ -10,7 +10,7 @@ import {maleSvg,femaleSvg} from "./assets.generated.js";
 
 function Character({markup,rig,pose,style}){
  const ref=useRef(null);
- useLayoutEffect(()=>{const svg=ref.current?.querySelector("svg");if(!svg)return;applyCharacterPose(svg,rig,pose);applyFaceState(svg,pose.face||{});},[pose,rig,markup]);
+ useLayoutEffect(()=>{const svg=ref.current?.querySelector("svg");if(!svg)return;svg.setAttribute("width","100%");svg.setAttribute("height","100%");svg.setAttribute("preserveAspectRatio","xMidYMax meet");svg.style.display="block";svg.style.overflow="visible";applyCharacterPose(svg,rig,pose);applyFaceState(svg,pose.face||{});},[pose,rig,markup]);
  return <div ref={ref} style={style} dangerouslySetInnerHTML={{__html:markup}} />;
 }
 export const TwoCharacterVideo=()=>{
