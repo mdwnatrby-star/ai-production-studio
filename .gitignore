@@ -1,0 +1,6 @@
+outputs/*
+!outputs/.gitkeep
+node_modules/
+__pycache__/
+.env
+.DS_Store
