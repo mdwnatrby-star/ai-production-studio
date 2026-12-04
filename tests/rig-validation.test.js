@@ -44,3 +44,29 @@ test("joint limits are enforced", () => {
   applyCharacterPose(svg,rig,{joints:{arm:120}});
   assert.match(actual,/rotate\(30\.000\)/);
 });
+
+test("both character rigs apply an IK hand target to the SVG chain", async () => {
+  globalThis.CSS ||= {escape: (value) => value};
+  for (const character of ["male", "female"]) {
+    const rig = await readJson(`../characters/${character}/rig/rig.json`);
+    const transforms = new Map();
+    const svg = {querySelector: (selector) => {
+      const id = selector.slice(1);
+      return {setAttribute: (name, value) => transforms.set(id, value)};
+    }};
+    applyCharacterPose(svg, rig, {ik: {rightHand: {x: 520, y: 400}}});
+    assert.match(transforms.get("arm-right-upper"), /rotate\(-?[0-9.]+\)/);
+    assert.match(transforms.get("arm-right-forearm"), /rotate\(-?[0-9.]+\)/);
+    assert.ok(!transforms.get("arm-right-upper").includes("NaN"));
+  }
+});
+test("IK rig definitions reference existing shoulder and elbow joints", async () => {
+  for (const character of ["male", "female"]) {
+    const rig = await readJson(`../characters/${character}/rig/rig.json`);
+    for (const chain of Object.values(rig.ik)) {
+      assert.ok(rig.joints[chain.shoulder]);
+      assert.ok(rig.joints[chain.elbow]);
+      assert.ok(chain.length1 > 0 && chain.length2 > 0);
+    }
+  }
+});
