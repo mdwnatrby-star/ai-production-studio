@@ -25,9 +25,26 @@ jobs:
       - run: npm run render
       - name: Verify MP4 exists and is non-empty
         run: test -s outputs/two-character-demo.mp4
+      - name: Extract visual QA frames
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          mkdir -p outputs/qa-frames
+          for item in 0:000 1:030 2:060 3:090 4:120 4.9:147; do
+            timestamp=${item%%:*}
+            frame=${item##*:}
+            ffmpeg -hide_banner -loglevel error -y -ss "$timestamp" -i outputs/two-character-demo.mp4 -frames:v 1 "outputs/qa-frames/frame-${frame}.png"
+            test -s "outputs/qa-frames/frame-${frame}.png"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: two-character-demo-mp4
           path: outputs/two-character-demo.mp4
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-character-visual-qa-frames
+          path: outputs/qa-frames/*.png
           if-no-files-found: error
           retention-days: 14
