@@ -35,4 +35,23 @@
  <path d="M278 645 L287 751 M322 645 L313 751" fill="none" stroke="#596783" stroke-width="4" opacity=".45"/>
  <path d="M275 790 L325 790" stroke="#65748d" stroke-width="4" opacity=".35"/>
 </g>
+
+<!-- Added character identity details; all additions stay inside the existing 600x900 artwork space. -->
+<g id="male-character-detail-pass" pointer-events="none" stroke-linecap="round" stroke-linejoin="round">
+  <g id="male-ears" fill="url(#skin)" stroke="#17243a" stroke-width="7">
+    <path d="M190 188 Q169 177 165 198 Q164 224 190 232" />
+    <path d="M410 188 Q431 177 435 198 Q436 224 410 232" />
+  </g>
+  <path d="M296 224 Q300 219 304 224 Q307 232 300 238" fill="none" stroke="#b8c4d3" stroke-width="4"/>
+  <path d="M276 270 Q300 279 324 270" fill="none" stroke="#d7e0eb" stroke-width="4" opacity=".75"/>
+  <path d="M268 298 Q300 307 332 298" fill="none" stroke="#fff" stroke-width="3" opacity=".45"/>
+  <path d="M261 404 Q278 414 300 414 Q322 414 339 404" fill="none" stroke="#d9efff" stroke-width="4" opacity=".55"/>
+  <path d="M247 455 Q263 447 278 453" fill="none" stroke="#a9d8fa" stroke-width="4" opacity=".6"/>
+  <path d="M353 455 Q337 447 322 453" fill="none" stroke="#a9d8fa" stroke-width="4" opacity=".6"/>
+  <path d="M267 486 Q300 497 333 486" fill="none" stroke="#d7efff" stroke-width="3" opacity=".45"/>
+  <path d="M276 517 Q300 524 324 517" fill="none" stroke="#d7efff" stroke-width="3" opacity=".35"/>
+  <path d="M270 604 Q300 612 330 604" fill="none" stroke="#52617c" stroke-width="5" opacity=".55"/>
+  <path d="M230 821 Q252 829 276 822 M324 822 Q348 829 370 821" fill="none" stroke="#9bcdf1" stroke-width="4" opacity=".65"/>
+</g>
+
 </svg>
