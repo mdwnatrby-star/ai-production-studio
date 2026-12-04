@@ -7,7 +7,9 @@ export function applyCharacterPose(svg,rig,pose={}){
  const worldInfo=(name)=>{
   if(cache.has(name))return cache.get(name);
   const joint=rig.joints[name];if(!joint)throw new Error(`Unknown rig joint: ${name}`);
-  const requested=Number(angles[name]??0),[min,max]=joint.limits||[-180,180],localAngle=Math.max(min,Math.min(max,requested));
+  const angleValue=angles[name]&&typeof angles[name]==="object"?(angles[name].rotation??0):(angles[name]??0);
+  const requested=Number(angleValue),[min,max]=joint.limits||[-180,180],localAngle=Math.max(min,Math.min(max,requested));
+  if(!Number.isFinite(localAngle))throw new TypeError(`Joint ${name} rotation must be a finite number`);
   let pivot=rootPoint(joint.pivot||rootPivot,root,rootPivot),worldAngle=Number(root.rotation||0);
   if(joint.parent&&joint.parent!=="root"){
    const chain=[];let parentName=joint.parent;
