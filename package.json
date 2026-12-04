@@ -9,7 +9,8 @@
     "prestudio": "node scripts/sync-remotion-assets.js",
     "studio": "remotion studio src/remotion/index.jsx",
     "prerender": "node scripts/sync-remotion-assets.js",
-    "render": "remotion render src/remotion/index.jsx TwoCharacterDemo outputs/two-character-demo.mp4"
+    "render": "remotion render src/remotion/index.jsx TwoCharacterDemo outputs/two-character-demo.mp4",
+    "bundle": "node scripts/sync-remotion-assets.js && remotion bundle src/remotion/index.jsx"
   },
   "engines": {
     "node": ">=18"

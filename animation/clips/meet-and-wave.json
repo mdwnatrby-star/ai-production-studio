@@ -249,6 +249,70 @@
           "value": "neutral"
         }
       ]
+    },
+    {
+      "target": "male.face",
+      "property": "viseme",
+      "keys": [
+        {
+          "frame": 0,
+          "value": "REST"
+        },
+        {
+          "frame": 28,
+          "value": "MB"
+        },
+        {
+          "frame": 34,
+          "value": "AA"
+        },
+        {
+          "frame": 42,
+          "value": "EE"
+        },
+        {
+          "frame": 50,
+          "value": "OO"
+        },
+        {
+          "frame": 58,
+          "value": "FV"
+        },
+        {
+          "frame": 66,
+          "value": "AA"
+        },
+        {
+          "frame": 74,
+          "value": "REST"
+        }
+      ]
+    },
+    {
+      "target": "female.face",
+      "property": "viseme",
+      "keys": [
+        {
+          "frame": 0,
+          "value": "REST"
+        },
+        {
+          "frame": 56,
+          "value": "MB"
+        },
+        {
+          "frame": 62,
+          "value": "AA"
+        },
+        {
+          "frame": 70,
+          "value": "EE"
+        },
+        {
+          "frame": 78,
+          "value": "REST"
+        }
+      ]
     }
   ],
   "springs": [
