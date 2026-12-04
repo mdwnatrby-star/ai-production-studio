@@ -34,4 +34,23 @@
  <path d="M215 601 L235 690 M385 601 L365 690" fill="none" stroke="#59607c" stroke-width="4" opacity=".55"/>
  <path d="M266 752 L289 752 M311 752 L334 752" stroke="#e64d59" stroke-width="5" stroke-linecap="round" opacity=".4"/>
 </g>
+
+<!-- Added character identity details; rigged part IDs and pivots remain unchanged. -->
+<g id="female-character-detail-pass" pointer-events="none" stroke-linecap="round" stroke-linejoin="round">
+  <g id="female-earrings" fill="#f7c86a" stroke="#17243a" stroke-width="4">
+    <circle cx="193" cy="226" r="7"/><path d="M193 233 Q184 247 193 252 Q202 247 193 233Z"/>
+    <circle cx="407" cy="226" r="7"/><path d="M407 233 Q398 247 407 252 Q416 247 407 233Z"/>
+  </g>
+  <path d="M295 224 Q300 218 305 224 Q308 232 300 238" fill="none" stroke="#b8c4d3" stroke-width="4"/>
+  <path d="M278 278 Q300 285 322 278" fill="none" stroke="#d7e0eb" stroke-width="4" opacity=".7"/>
+  <path d="M272 304 Q300 312 328 304" fill="none" stroke="#fff" stroke-width="3" opacity=".45"/>
+  <path d="M212 169 Q235 119 285 112" fill="none" stroke="#514653" stroke-width="6" opacity=".8"/>
+  <path d="M315 91 Q352 82 382 111" fill="none" stroke="#514653" stroke-width="5" opacity=".65"/>
+  <path d="M255 454 Q275 465 300 465 Q325 465 345 454" fill="none" stroke="#ffd0c9" stroke-width="4" opacity=".55"/>
+  <path d="M248 480 Q260 485 273 480 M327 480 Q340 485 352 480" fill="none" stroke="#ffb5ae" stroke-width="4" opacity=".55"/>
+  <path d="M300 585 L300 692" fill="none" stroke="#777c98" stroke-width="4" opacity=".45"/>
+  <path d="M220 600 Q230 650 241 681 M380 600 Q370 650 359 681" fill="none" stroke="#737994" stroke-width="4" opacity=".45"/>
+  <path d="M230 821 Q252 829 276 822 M324 822 Q348 829 370 821" fill="none" stroke="#ffd0cf" stroke-width="4" opacity=".7"/>
+</g>
+
 </svg>
