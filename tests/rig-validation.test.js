@@ -70,3 +70,27 @@ test("IK rig definitions reference existing shoulder and elbow joints", async ()
     }
   }
 });
+
+test("timeline joint objects apply their rotation instead of producing invalid SVG transforms", () => {
+  globalThis.CSS ||= {escape: (value) => value};
+  const transforms = new Map();
+  const svg = {querySelector: (selector) => {
+    const id = selector.slice(1);
+    return {setAttribute: (name, value) => transforms.set(id, value)};
+  }};
+  const rig = {joints:{
+    root:{target:null,parent:null,pivot:[0,0]},
+    torso:{target:"torso",parent:"root",pivot:[300,398],limits:[-12,12]},
+    head:{target:"head",parent:"torso",pivot:[300,208],limits:[-28,28]}
+  }};
+  applyCharacterPose(svg,rig,{joints:{head:{rotation:0}}});
+  assert.equal(transforms.get("head"),"translate(300.000 208.000) rotate(0.000)");
+  assert.doesNotMatch(transforms.get("head"),/NaN/);
+});
+
+test("invalid joint rotations fail loudly rather than emitting malformed SVG transforms", () => {
+  globalThis.CSS ||= {escape: (value) => value};
+  const svg = {querySelector: () => ({setAttribute: () => {}})};
+  const rig = {joints:{root:{target:null,parent:null,pivot:[0,0]},head:{target:"head",parent:"root",pivot:[0,0]}}};
+  assert.throws(() => applyCharacterPose(svg,rig,{joints:{head:{rotation:"not-a-number"}}}),/finite number/);
+});
