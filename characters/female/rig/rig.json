@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1, "character": "female", "asset": "../design/character.svg", "coordinateSpace": {"width":600,"height":900},
+  "parts": ["ponytail","leg-left","leg-right","arm-left-upper","arm-right-upper","arm-left-forearm","arm-right-forearm","torso","skirt","neck","head"],
+  "joints": {
+    "root": {"target":null,"parent":null,"pivot":[300,625]},
+    "torso": {"target":"torso","parent":"root","pivot":[300,408],"limits":[-12,12]},
+    "head": {"target":"head","parent":"torso","pivot":[300,220],"limits":[-28,28]},
+    "ponytail": {"target":"ponytail","parent":"head","pivot":[390,126],"limits":[-35,35]},
+    "armLeft": {"target":"arm-left-upper","parent":"torso","pivot":[213,405],"limits":[-95,110]},
+    "armRight": {"target":"arm-right-upper","parent":"torso","pivot":[386,405],"limits":[-110,95]},
+    "forearmLeft": {"target":"arm-left-forearm","parent":"armLeft","pivot":[155,542],"limits":[-145,145]},
+    "forearmRight": {"target":"arm-right-forearm","parent":"armRight","pivot":[445,542],"limits":[-145,145]},
+    "legLeft": {"target":"leg-left","parent":"root","pivot":[252,625],"limits":[-55,65]},
+    "legRight": {"target":"leg-right","parent":"root","pivot":[348,625],"limits":[-65,55]}
+  }
+}
