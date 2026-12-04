@@ -54,7 +54,8 @@ export function applyCharacterPose(svg, rig, pose = {}) {
     const info = worldInfo(name);
     // The angle was clamped during hierarchy evaluation so descendants inherit
     // exactly the same transform that is drawn on this joint.
-    element.setAttribute("transform", `translate(${info.pivot[0].toFixed(3)} ${info.pivot[1].toFixed(3)}) rotate(${info.worldAngle.toFixed(3)})`);
+    const format = (value) => Math.abs(value) < 0.0005 ? "0.000" : value.toFixed(3);
+    element.setAttribute("transform", `translate(${format(info.pivot[0])} ${format(info.pivot[1])}) rotate(${format(info.worldAngle)})`);
   }
   return svg;
 }
