@@ -22,6 +22,8 @@ jobs:
         with:
           node-version: 20
       - run: npm install --no-audit --no-fund
+      - name: Generate Remotion SVG assets
+        run: npm run prerender
       - run: npm run render
       - name: Verify MP4 exists and is non-empty
         run: test -s outputs/two-character-demo.mp4
