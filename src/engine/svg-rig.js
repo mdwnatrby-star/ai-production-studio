@@ -22,7 +22,9 @@ export function applyCharacterPose(svg, rig, pose = {}) {
     if (cache.has(name)) return cache.get(name);
     const joint = rig.joints[name];
     if (!joint) throw new Error(`Unknown rig joint: ${name}`);
-    const localAngle = Number(angles[name] ?? 0);
+    const requestedAngle = Number(angles[name] ?? 0);
+    const [minAngle, maxAngle] = joint.limits || [-180, 180];
+    const localAngle = Math.max(minAngle, Math.min(maxAngle, requestedAngle));
     let pivot = rootPoint(joint.pivot || rootPivot, root, rootPivot);
     let worldAngle = Number(root.rotation || 0);
     if (joint.parent && joint.parent !== "root") {
@@ -50,12 +52,9 @@ export function applyCharacterPose(svg, rig, pose = {}) {
     const element = svg.querySelector(`#${CSS.escape(joint.target)}`);
     if (!element) throw new Error(`SVG is missing rig target #${joint.target}`);
     const info = worldInfo(name);
-    const [min, max] = joint.limits || [-180, 180];
-    const requested = Number(angles[name] ?? 0);
-    const clamped = Math.max(min, Math.min(max, requested));
-    // Parent transforms are composed into the child's world pivot and angle.
-    const angle = info.worldAngle - requested + clamped;
-    element.setAttribute("transform", `translate(${info.pivot[0].toFixed(3)} ${info.pivot[1].toFixed(3)}) rotate(${angle.toFixed(3)})`);
+    // The angle was clamped during hierarchy evaluation so descendants inherit
+    // exactly the same transform that is drawn on this joint.
+    element.setAttribute("transform", `translate(${info.pivot[0].toFixed(3)} ${info.pivot[1].toFixed(3)}) rotate(${info.worldAngle.toFixed(3)})`);
   }
   return svg;
 }
