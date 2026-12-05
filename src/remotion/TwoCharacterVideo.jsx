@@ -17,10 +17,13 @@ export const TwoCharacterVideo=()=>{
  const frame=useCurrentFrame();const {width,height}=useVideoConfig();
  const state=evaluateClip(clip,frame).characters;
  const bob=interpolate(frame,[0,15,30,149],[0,-7,0,0],{extrapolateRight:"clamp"});
- const characterStyle={position:"absolute",bottom:height*.13,width:width*.43,height:height*.63,display:"flex",alignItems:"flex-end",justifyContent:"center"};
- return <AbsoluteFill style={{background:"linear-gradient(180deg,#dbeafe 0%,#f8e7df 72%,#cbd5e1 72%,#b8c4d4 100%)",overflow:"hidden"}}>
-  <div style={{position:"absolute",left:0,right:0,bottom:height*.13,height:8,background:"#64748b",opacity:.18}}/>
-  <div style={{...characterStyle,left:width*.06,transform:`translateY(${bob}px)`}}><Character markup={maleSvg} rig={maleRig} pose={state.male||{}} style={{height:"100%",width:"100%"}}/></div>
-  <div style={{...characterStyle,right:width*.06}}><Character markup={femaleSvg} rig={femaleRig} pose={state.female||{}} style={{height:"100%",width:"100%"}}/></div>
+ const cameraPush=interpolate(frame,[0,149],[1,1.045],{extrapolateRight:"clamp"});
+ const characterStyle={position:"absolute",bottom:height*.105,width:width*.50,height:height*.70,display:"flex",alignItems:"flex-end",justifyContent:"center",transformOrigin:"center bottom"};
+ return <AbsoluteFill style={{background:"linear-gradient(180deg,#dbeafe 0%,#f8e7df 66%,#d3dce8 66%,#aebdd0 100%)",overflow:"hidden"}}>
+  <AbsoluteFill style={{background:"radial-gradient(ellipse at 50% 58%,rgba(255,255,255,.58) 0%,rgba(255,255,255,0) 58%),linear-gradient(110deg,rgba(255,255,255,.16),transparent 42%,rgba(57,83,119,.08))"}}/>
+  <div style={{position:"absolute",left:0,right:0,bottom:height*.105,height:3,background:"linear-gradient(90deg,transparent,rgba(71,91,119,.28) 18%,rgba(71,91,119,.28) 82%,transparent)"}}/>
+  <div style={{position:"absolute",left:width*.12,right:width*.12,bottom:height*.075,height:height*.035,borderRadius:"50%",background:"radial-gradient(ellipse,rgba(34,48,73,.20),rgba(34,48,73,0) 72%)",filter:"blur(12px)"}}/>
+  <div style={{...characterStyle,left:width*.025,transform:`translateY(${bob}px) scale(${cameraPush*1.12})`}}><Character markup={maleSvg} rig={maleRig} pose={state.male||{}} style={{height:"100%",width:"100%"}}/></div>
+  <div style={{...characterStyle,right:width*.025,transform:`scale(${cameraPush*1.12})`}}><Character markup={femaleSvg} rig={femaleRig} pose={state.female||{}} style={{height:"100%",width:"100%"}}/></div>
  </AbsoluteFill>;
 };
