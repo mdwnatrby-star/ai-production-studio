@@ -29,4 +29,4 @@ The preview is at `http://localhost:4173/animation/preview.html`. Remotion Studi
 - Limbs are still cut-out SVG parts. Weighted mesh deformation / smooth skinning is not implemented.
 - Viseme shapes and timeline tracks exist, but automatic speech-to-phoneme alignment and audio-driven lip sync are not implemented.
 - Spring follow-through exists; full rigid-body physics, collision resolution and contact constraints are not implemented.
-- CI has verified unit tests and a Remotion bundle. It has not yet verified an actual MP4 render or a visual review of rendered frames.
+- The current GitHub Actions workflow runs engine tests, renders an MP4, checks that the MP4 is non-empty, and extracts visual QA frames. A successful render is technical evidence only; it does not establish character-art quality. Record visual review separately, with the exact frames inspected.
