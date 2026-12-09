@@ -1,1 +1,7 @@
-{"id":"neutral","brows":"relaxed","eyes":"closed-soft","mouth":"small-flat","notes":"Canonical neutral face."}
+{
+  "id": "neutral",
+  "brows": "relaxed",
+  "eyes": "open-alert",
+  "mouth": "small-flat",
+  "notes": "Canonical neutral face with open, alert eye artwork; closed eyes remain reserved for blink and happy states."
+}
