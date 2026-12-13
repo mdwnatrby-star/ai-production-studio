@@ -8,7 +8,7 @@ for (const character of ["male", "female"]) {
   test(character + " SVG preserves every rig target and pivot", async () => {
     const rig = JSON.parse(await read("../characters/" + character + "/rig/rig.json"));
     const svg = await read("../characters/" + character + "/design/character.svg");
-    const ids = new Set([...svg.matchAll(/<g\\s+id="([^"]+)"/g)].map((match) => match[1]));
+    const ids = new Set([...svg.matchAll(/<g\s+id="([^"]+)"/g)].map((match) => match[1]));
 
     for (const part of rig.parts) {
       assert.ok(ids.has(part), character + ": missing SVG rig part #" + part);
