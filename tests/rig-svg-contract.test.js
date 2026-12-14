@@ -17,7 +17,9 @@ for (const character of ["male", "female"]) {
     for (const [jointName, joint] of Object.entries(rig.joints)) {
       if (!joint.target) continue;
       const escapedTarget = joint.target.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const groupPattern = new RegExp('<g\\s+id="' + escapedTarget + '"\\s+transform="translate\\(\\s*(-?\\d+(?:\\.\\d+)?)\\s+[, ]\\s*(-?\\d+(?:\\.\\d+)?)\\s*\\)"');
+      const groupPattern = new RegExp(
+        '<g\\b(?=[^>]*\\bid="' + escapedTarget + '")(?=[^>]*\\btransform="translate\\(\\s*(-?\\d+(?:\\.\\d+)?)\\s*[, ]\\s*(-?\\d+(?:\\.\\d+)?)\\s*\\)")[^>]*>'
+      );
       const group = svg.match(groupPattern);
       assert.ok(group, character + ": #" + joint.target + " must remain a translated SVG group for joint " + jointName);
       assert.equal(Number(group[1]), joint.pivot[0], character + ": " + jointName + " pivot X must match SVG transform");
