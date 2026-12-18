@@ -1,89 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-labelledby="title desc">
-<title id="title">Male lead — anatomical redesign candidate v2</title>
-<desc id="desc">Original stylized human cartoon character with shaped anatomy, facial features, layered clothing and articulated hands.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1150" role="img" aria-labelledby="t d">
+<title id="t">Male lead — human-proportion cartoon redesign v3</title><desc id="d">Full-body stylized human male with seven-and-a-half-head proportions, anatomical limbs and tailored clothing.</desc>
 <defs>
- <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#f5c9a9"/><stop offset=".55" stop-color="#e7ad8d"/><stop offset="1" stop-color="#c98169"/></linearGradient>
- <linearGradient id="hair" x2=".15" y2="1"><stop stop-color="#514039"/><stop offset=".5" stop-color="#30252a"/><stop offset="1" stop-color="#171923"/></linearGradient>
- <linearGradient id="shirt" x2="0" y2="1"><stop stop-color="#69b2c8"/><stop offset=".55" stop-color="#367c9a"/><stop offset="1" stop-color="#24516d"/></linearGradient>
- <linearGradient id="pants" x2="0" y2="1"><stop stop-color="#46566b"/><stop offset="1" stop-color="#202e43"/></linearGradient>
- <linearGradient id="shoe" x2="0" y2="1"><stop stop-color="#4788a4"/><stop offset="1" stop-color="#1c425d"/></linearGradient>
- <style>.ink{stroke:#18283a;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.seam{fill:none;stroke:#9acbd4;stroke-width:3;stroke-linecap:round}.crease{fill:none;stroke:#204d68;stroke-width:4;stroke-linecap:round;opacity:.8}</style>
+<linearGradient id="skin" x2="0" y2="1"><stop stop-color="#f5c9a9"/><stop offset=".55" stop-color="#e7a889"/><stop offset="1" stop-color="#bd765f"/></linearGradient>
+<linearGradient id="hair" x2="0" y2="1"><stop stop-color="#574239"/><stop offset="1" stop-color="#201d25"/></linearGradient>
+<linearGradient id="shirt" x2="0" y2="1"><stop stop-color="#70b7c9"/><stop offset="1" stop-color="#285d79"/></linearGradient>
+<linearGradient id="trousers" x2="0" y2="1"><stop stop-color="#526177"/><stop offset="1" stop-color="#253247"/></linearGradient>
+<style>.line{stroke:#192b3c;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.detail{fill:none;stroke:#204e67;stroke-width:4;stroke-linecap:round}.stitch{fill:none;stroke:#a9d6dc;stroke-width:3;stroke-linecap:round}</style>
 </defs>
-<!-- legs: shaped thighs, knees, calves and shoes -->
-<g id="leg-left" transform="translate(252 598)">
- <path d="M-35 0 Q-42 32-37 69 Q-35 91-26 112 Q-20 132-24 158 L-31 213 Q-31 232-12 238 Q12 245 31 231 Q42 222 36 203 L22 153 Q18 134 25 112 Q39 75 30 28 L25 0Z" fill="url(#pants)" class="ink"/>
- <path d="M-34 81 Q-8 94 29 79 M-25 119 Q-4 131 22 119" class="crease"/>
- <path d="M-30 214 Q-5 228 34 214 L53 236 Q65 251 49 263 Q28 274-34 266 Q-52 262-46 244Z" fill="url(#shoe)" class="ink"/>
- <path d="M-39 249 Q2 260 57 248" class="seam"/>
+<!-- legs: hip, thigh, knee, calf, ankle -->
+<g id="leg-left">
+<path d="M252 566 Q220 592 218 650 L222 739 Q225 776 238 803 Q244 823 237 857 L218 1010 Q215 1033 239 1041 Q267 1050 285 1034 Q299 1022 294 1000 L280 856 Q277 826 290 797 Q306 759 301 711 L296 598Z" fill="url(#trousers)" class="line"/>
+<path d="M220 735 Q254 751 299 734 M239 805 Q266 818 286 804 M233 1010 Q259 1020 292 1008" class="detail"/>
+<path d="M219 1019 Q253 1037 291 1017 L300 1058 Q304 1076 282 1083 L204 1083 Q185 1076 196 1057Z" fill="#315e78" class="line"/>
+<path d="M198 1062 Q244 1073 297 1059" class="stitch"/>
 </g>
-<g id="leg-right" transform="translate(348 598)">
- <path d="M-27 0 Q-32 33-28 69 Q-26 92-18 113 Q-12 134-17 157 L-26 210 Q-28 229-9 237 Q15 245 34 229 Q44 218 37 198 L23 151 Q19 133 27 110 Q40 73 33 28 L28 0Z" fill="url(#pants)" class="ink"/>
- <path d="M-26 81 Q0 95 32 78 M-17 119 Q5 131 25 118" class="crease"/>
- <path d="M-25 214 Q2 228 39 212 L59 236 Q69 250 54 263 Q30 275-31 266 Q-49 262-43 244Z" fill="url(#shoe)" class="ink"/>
- <path d="M-38 249 Q7 260 63 247" class="seam"/>
+<g id="leg-right">
+<path d="M304 598 L299 711 Q294 759 310 797 Q323 826 320 856 L306 1000 Q301 1022 315 1034 Q333 1050 361 1041 Q385 1033 382 1010 L363 857 Q356 823 362 803 Q375 776 378 739 L382 650 Q380 592 348 566Z" fill="url(#trousers)" class="line"/>
+<path d="M301 734 Q346 751 380 735 M314 804 Q334 818 361 805 M308 1008 Q341 1020 367 1010" class="detail"/>
+<path d="M309 1017 Q347 1037 381 1019 L404 1057 Q415 1076 396 1083 L318 1083 Q296 1076 300 1058Z" fill="#315e78" class="line"/>
+<path d="M301 1059 Q354 1073 402 1062" class="stitch"/>
 </g>
-<!-- upper arms under torso -->
-<g id="arm-left-upper" transform="translate(213 391)">
- <path d="M4-7 Q-26-17-48 7 Q-67 28-75 63 L-91 112 Q-101 143-82 158 Q-63 173-44 153 Q-28 134-19 102 L16 43Z" fill="url(#shirt)" class="ink"/>
- <path d="M-62 38 Q-43 49-26 55" class="seam"/>
+<!-- arms behind torso, anatomically tapered -->
+<g id="arm-left-upper">
+<path d="M197 326 Q163 322 147 353 Q128 389 126 440 L116 523 Q112 552 132 565 Q153 577 169 555 Q184 534 185 503 L204 418 Q216 375 225 357Z" fill="url(#shirt)" class="line"/>
+<path d="M126 436 Q151 452 181 447 M125 522 Q145 535 168 523" class="stitch"/>
 </g>
-<g id="arm-right-upper" transform="translate(386 391)">
- <path d="M-4-7 Q26-17 48 7 Q67 28 75 63 L91 112 Q101 143 82 158 Q63 173 44 153 Q28 134 19 102 L-16 43Z" fill="url(#shirt)" class="ink"/>
- <path d="M62 38 Q43 49 26 55" class="seam"/>
+<g id="arm-right-upper">
+<path d="M403 326 Q437 322 453 353 Q472 389 474 440 L484 523 Q488 552 468 565 Q447 577 431 555 Q416 534 415 503 L396 418 Q384 375 375 357Z" fill="url(#shirt)" class="line"/>
+<path d="M474 436 Q449 452 419 447 M475 522 Q455 535 432 523" class="stitch"/>
 </g>
-<!-- hands/forearms -->
-<g id="arm-left-forearm" transform="translate(155 530)">
- <path d="M-2-4 Q-19 9-22 37 L-28 78 Q-33 105-14 121 Q4 137 25 124 Q42 113 36 92 L25 51 Q20 29 23 8Z" fill="url(#skin)" class="ink"/>
- <path d="M-15 84 Q0 96 29 86" fill="none" stroke="#b97865" stroke-width="3"/>
+<g id="arm-left-forearm">
+<path d="M132 552 Q111 561 108 591 L99 655 Q94 688 111 704 Q129 720 149 703 Q164 690 164 664 L170 600 Q173 571 153 557Z" fill="url(#skin)" class="line"/>
+<path d="M107 654 Q130 668 160 654" fill="none" stroke="#b87561" stroke-width="3"/>
 </g>
-<g id="arm-right-forearm" transform="translate(445 530)">
- <path d="M2-4 Q19 9 22 37 L28 78 Q33 105 14 121 Q-4 137-25 124 Q-42 113-36 92 L-25 51 Q-20 29-23 8Z" fill="url(#skin)" class="ink"/>
- <path d="M15 84 Q0 96-29 86" fill="none" stroke="#b97865" stroke-width="3"/>
+<g id="arm-right-forearm">
+<path d="M468 552 Q489 561 492 591 L501 655 Q506 688 489 704 Q471 720 451 703 Q436 690 436 664 L430 600 Q427 571 447 557Z" fill="url(#skin)" class="line"/>
+<path d="M493 654 Q470 668 440 654" fill="none" stroke="#b87561" stroke-width="3"/>
 </g>
-<!-- torso: shoulder slope, chest, waist, jacket opening and fabric folds -->
-<g id="torso" transform="translate(300 398)">
- <path d="M-69-26 Q-102-20-126 2 Q-145 20-154 55 L-174 132 Q-182 157-162 171 Q-133 190-91 191 L-72 174 Q0 188 72 174 L91 191 Q133 190 162 171 Q182 157 174 132 L154 55 Q145 20 126 2 Q102-20 69-26 L38-12 Q0 3-38-12Z" fill="url(#shirt)" class="ink"/>
- <path d="M-39-14 L0 35 L39-14 L23-28 Q0-15-23-28Z" fill="#e8e5d9" class="ink"/>
- <path d="M-39-14 Q-25 18-14 47 L-28 151 M39-14 Q25 18 14 47 L28 151" fill="none" stroke="#1d4a64" stroke-width="6" stroke-linecap="round"/>
- <path d="M-14 49 L0 64 L14 49" fill="none" stroke="#a8d7dc" stroke-width="3"/>
- <path d="M-145 125 Q-119 141-99 139 M145 125 Q119 141 99 139 M-83 168 Q-52 179-31 176 M83 168 Q52 179 31 176" class="crease"/>
- <path d="M-150 153 Q0 184 150 153" class="seam"/>
- <path d="M-111 15 Q-91 31-83 55 M111 15 Q91 31 83 55" fill="none" stroke="#8ac4d1" stroke-width="3"/>
+<!-- hands with thumb and four distinct fingers -->
+<g id="male-hand-shapes" fill="url(#skin)" class="line">
+<path d="M112 692 Q99 687 91 701 Q84 715 96 728 L111 743 L103 776 Q100 792 113 796 Q128 799 132 783 L139 755 L140 785 Q141 802 156 801 Q170 799 168 782 L166 748 L175 773 Q181 789 195 783 Q207 777 198 759 L181 718 Q173 696 151 696 L136 709Z"/>
+<path d="M488 692 Q501 687 509 701 Q516 715 504 728 L489 743 L497 776 Q500 792 487 796 Q472 799 468 783 L461 755 L460 785 Q459 802 444 801 Q430 799 432 782 L434 748 L425 773 Q419 789 405 783 Q393 777 402 759 L419 718 Q427 696 449 696 L464 709Z"/>
 </g>
-<!-- neck -->
-<g id="neck" transform="translate(300 326)">
- <path d="M-34-12 Q-29 7-31 36 L-37 55 Q-18 76 0 76 Q18 76 37 55 L31 36 Q29 7 34-12Z" fill="url(#skin)" class="ink"/>
- <path d="M-29 30 Q-15 43 0 43 Q15 43 29 30" fill="none" stroke="#b97865" stroke-width="4"/>
+<!-- torso, shoulders taper to waist and hips -->
+<g id="torso">
+<path d="M228 293 Q198 300 179 326 Q164 350 169 389 L187 482 Q195 521 211 562 Q220 587 214 614 Q252 640 300 640 Q348 640 386 614 Q380 587 389 562 Q405 521 413 482 L431 389 Q436 350 421 326 Q402 300 372 293 L343 278 Q300 295 257 278Z" fill="url(#shirt)" class="line"/>
+<!-- collar, placket, chest and waist tailoring -->
+<path d="M258 282 L300 333 L342 282 L325 272 Q300 288 275 272Z" fill="#f0e8d8" class="line"/>
+<path d="M300 333 L300 598" stroke="#1e4d67" stroke-width="6"/>
+<path d="M211 355 Q241 370 267 365 M389 355 Q359 370 333 365" class="stitch"/>
+<path d="M192 468 Q217 483 238 474 M408 468 Q383 483 362 474 M222 552 Q246 567 266 558 M378 552 Q354 567 334 558" class="detail"/>
+<path d="M216 610 Q300 632 384 610" class="stitch"/>
 </g>
-<!-- head and face: ears, jaw, cheek planes, brows, eyelids, nose, lips -->
-<g id="head" transform="translate(300 208)">
- <path d="M-99-38 Q-103-91-72-119 Q-42-145 0-143 Q48-144 78-112 Q105-83 99-31 L91 35 Q85 79 51 105 Q26 124 0 124 Q-27 124-53 105 Q-85 79-91 35Z" fill="url(#skin)" class="ink"/>
- <!-- ears -->
- <path d="M-96-18 Q-126-31-126 1 Q-126 31-99 36 L-89 17Z M96-18 Q126-31 126 1 Q126 31 99 36 L89 17Z" fill="url(#skin)" class="ink"/>
- <path d="M-111-3 Q-119 9-104 20 M111-3 Q119 9 104 20" fill="none" stroke="#a96759" stroke-width="4" stroke-linecap="round"/>
- <!-- hair silhouette and locks -->
- <path d="M-104-38 Q-125-93-83-133 Q-51-164 7-158 Q62-157 94-119 Q112-97 111-67 Q82-87 54-83 Q25-78 9-97 Q-11-70-43-67 Q-69-65-88-48 L-91-18Z" fill="url(#hair)" class="ink"/>
- <path d="M-84-111 Q-48-149-4-143 Q25-141 43-124 Q12-132-10-116 Q-42-94-76-88" fill="none" stroke="#80645a" stroke-width="7" stroke-linecap="round"/>
- <path d="M-72-56 Q-46-69-20-57 M20-57 Q48-71 73-53" fill="none" stroke="#392a28" stroke-width="8" stroke-linecap="round"/>
- <!-- eyes -->
- <path d="M-77-26 Q-49-48-19-27 Q-14-5-31 7 Q-56 15-74-4Z" fill="#fffaf0" class="ink"/>
- <path d="M19-27 Q49-48 77-26 L74-4 Q56 15 31 7 Q14-5 19-27Z" fill="#fffaf0" class="ink"/>
- <ellipse cx="-43" cy="-10" rx="13" ry="17" fill="#648f8d"/><ellipse cx="43" cy="-10" rx="13" ry="17" fill="#648f8d"/>
- <ellipse cx="-43" cy="-8" rx="7" ry="12" fill="#18283a"/><ellipse cx="43" cy="-8" rx="7" ry="12" fill="#18283a"/>
- <circle cx="-47" cy="-17" r="4.5" fill="white"/><circle cx="39" cy="-17" r="4.5" fill="white"/>
- <path d="M-78-32 Q-49-52-18-35 M18-35 Q49-52 78-32" fill="none" stroke="#30252a" stroke-width="8" stroke-linecap="round"/>
- <!-- nose with bridge and nostril wings -->
- <path d="M0-5 Q-5 19-13 36 Q-14 44 0 46 Q14 44 15 36 Q7 19 0-5Z" fill="#d89478" stroke="#a96759" stroke-width="3"/>
- <path d="M-16 39 Q-9 48 0 46 Q9 48 16 39" fill="none" stroke="#a96759" stroke-width="3" stroke-linecap="round"/>
- <!-- cheeks and mouth -->
- <path d="M-69 34 Q-56 46-43 39 M69 34 Q56 46 43 39" fill="none" stroke="#d28c78" stroke-width="4" stroke-linecap="round" opacity=".7"/>
- <path d="M-28 72 Q0 61 28 72 Q17 93 0 93 Q-17 93-28 72Z" fill="#8e4148" class="ink"/>
- <path d="M-19 72 Q0 77 19 72" fill="none" stroke="#f5d5c7" stroke-width="4" stroke-linecap="round"/>
- <path d="M-35 101 Q0 112 35 101" fill="none" stroke="#b97865" stroke-width="3" opacity=".8"/>
+<!-- neck, trapezius and jaw connection -->
+<g id="neck">
+<path d="M270 225 Q275 266 261 294 Q279 316 300 316 Q321 316 339 294 Q325 266 330 225Z" fill="url(#skin)" class="line"/>
 </g>
-<!-- fingers are separate readable digits; hands attach at forearm ends -->
-<g id="male-hand-shapes" fill="url(#skin)" class="ink">
- <path d="M128 626 Q108 620 101 636 L91 654 Q85 669 97 676 Q109 681 117 665 L126 649 L120 679 Q118 695 132 698 Q145 699 148 681 L151 658 L155 682 Q159 697 172 690 Q181 683 174 666 L164 642 Q155 623 128 626Z"/>
- <path d="M472 626 Q492 620 499 636 L509 654 Q515 669 503 676 Q491 681 483 665 L474 649 L480 679 Q482 695 468 698 Q455 699 452 681 L449 658 L445 682 Q441 697 428 690 Q419 683 426 666 L436 642 Q445 623 472 626Z"/>
+<!-- head: human oval, jaw, ears and detailed face -->
+<g id="head">
+<path d="M225 105 Q225 44 269 28 Q300 15 331 28 Q375 44 375 105 L369 170 Q362 222 330 247 Q315 259 300 259 Q285 259 270 247 Q238 222 231 170Z" fill="url(#skin)" class="line"/>
+<path d="M230 112 Q207 103 205 126 Q203 153 230 163 M370 112 Q393 103 395 126 Q397 153 370 163" fill="url(#skin)" class="line"/>
+<path d="M216 111 Q203 66 235 37 Q260 8 304 13 Q354 13 379 50 Q395 75 384 116 Q365 91 343 89 Q316 88 300 68 Q282 94 250 94 Q231 94 216 111Z" fill="url(#hair)" class="line"/>
+<path d="M235 55 Q265 20 307 29 Q338 32 355 52 Q319 39 294 60 Q265 81 235 78" fill="none" stroke="#80645a" stroke-width="6" stroke-linecap="round"/>
+<!-- brows and eyes -->
+<path d="M242 119 Q265 103 286 119 M314 119 Q337 103 358 119" fill="none" stroke="#30252a" stroke-width="8" stroke-linecap="round"/>
+<path d="M241 135 Q263 119 286 136 Q285 158 265 162 Q246 160 241 135Z M314 136 Q337 119 359 135 Q354 160 335 162 Q315 158 314 136Z" fill="#fffaf0" class="line"/>
+<ellipse cx="266" cy="141" rx="9" ry="13" fill="#638f8d"/><ellipse cx="334" cy="141" rx="9" ry="13" fill="#638f8d"/>
+<ellipse cx="266" cy="143" rx="5" ry="9" fill="#182b3c"/><ellipse cx="334" cy="143" rx="5" ry="9" fill="#182b3c"/>
+<circle cx="263" cy="136" r="3.5" fill="white"/><circle cx="331" cy="136" r="3.5" fill="white"/>
+<!-- nose bridge, tip and nostrils -->
+<path d="M300 143 Q295 165 288 184 Q287 193 300 195 Q313 193 312 184 Q305 165 300 143Z" fill="#d99579" stroke="#a96759" stroke-width="3"/>
+<path d="M287 190 Q294 199 300 196 Q306 199 313 190" fill="none" stroke="#a96759" stroke-width="3" stroke-linecap="round"/>
+<!-- cheek planes, lips and chin -->
+<path d="M242 181 Q254 190 269 185 M358 181 Q346 190 331 185" fill="none" stroke="#d28c78" stroke-width="3"/>
+<path d="M281 216 Q300 208 319 216 Q311 231 300 231 Q289 231 281 216Z" fill="#91464b" stroke="#192b3c" stroke-width="4"/>
+<path d="M287 216 Q300 220 313 216" fill="none" stroke="#f5d5c7" stroke-width="3"/>
 </g>
+<!-- belt and trouser waist -->
+<path d="M216 605 Q300 624 384 605 L386 632 Q300 653 214 632Z" fill="#28394e" class="line"/>
+<rect x="287" y="611" width="26" height="19" rx="4" fill="#c7a66c" stroke="#192b3c" stroke-width="4"/>
 </svg>
