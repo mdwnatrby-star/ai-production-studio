@@ -1,24 +1,36 @@
 # R&D decision log
 
-## 2026-12-19 — candidate/rig mismatch and visual-QA extraction
+## 2026-12-20 — CI visual artifacts recovered; male candidate still blocks the gate
 
-### Starting evidence
-- Starting main HEAD inspected: `fe823c45372c33a95046a722c130bc46f5b65669`.
-- `ROADMAP.md` and `DECISION_LOG.md` did not exist at that starting HEAD.
-- `package.json` defines the test command as `node --test tests/*.test.js`; the suggested Python unittest command is not compatible with the Node test suite.
-- The latest associated GitHub Actions run inspected was run 63 (`50384649180`).
-- In its engine test job, the male candidate test failed with `torso transform missing`; the female candidate rig-contract test passed. The other engine tests shown in the run passed, but the overall suite failed.
-- The male candidate SVG declares `viewBox="0 0 600 1150"`; the male rig declares a 600×900 coordinate space. Its candidate groups also lack the required rig-pivot transforms. The female candidate remains 600×900 and passes the existing ID/pivot test.
-- The render job successfully generated a non-empty 975.2 kB MP4. QA frame extraction then failed at `command -v ffmpeg`: the runner image did not provide an ffmpeg executable. No QA PNGs were uploaded by that run.
-- Production design SVGs and rig JSON files were read. No fresh rendered stills were opened in this cycle; no visual-quality claim is made.
+### Starting state and CI evidence
+- Inspected the current `main` history. HEAD remains `14d2320438bdf7d299979204b96b878ffc707ef9`; no later commit was present.
+- Read `ROADMAP.md`, `DECISION_LOG.md`, `package.json`, the candidate SVGs, both rig JSON files, the candidate contract test and the Remotion composition.
+- The workflow run for HEAD `14d2320` is run 66 (`50539135929`), completed with overall failure.
+- `engine-tests`: 38 tests, 37 passed, 1 failed. The sole failure is `male candidate keeps rig IDs and pivots`, with `torso transform missing`. The female candidate contract test passed. Other engine, IK, expressions, rig and animation tests shown in the log passed.
+- `remotion-render`: successful. MP4 artifact and six PNG QA frames were generated and uploaded. This confirms the Remotion-native QA extraction fix works.
+- Downloaded and opened the actual QA PNGs. The opened frame shows the existing production characters, not the two unintegrated redesign candidates.
 
-### Decision
-1. Keep both production character SVGs and rig JSON files unchanged. The male candidate is not safe to promote while its coordinate system and joint origins disagree with the rig.
-2. Replace the CI frame-extraction dependency on system ffmpeg with Remotion's own frame-rendering CLI, already aligned with the installed Remotion 4 dependency. This directly removes a blocker to inspecting character output.
-3. Keep Phase A as the only active phase. The male candidate/rig coordinate mismatch is the first design-integration blocker; no camera, lighting, background, effects or audio work is authorized by this roadmap.
+### Visual review of the production composition
+- The pair reads clearly as two distinct cartoon leads with different clothing and hair silhouette.
+- In the rendered pose, both hands read as mitten-like masses rather than clearly articulated hands with separated fingers. Neck/shoulder transitions and limb joints still read as simplified cut-out segments; the raised arms show visible hinge-like construction rather than continuous anatomical deformation.
+- The existing female lead has a clear ponytail silhouette; both leads retain highly simplified white oval heads and minimal nose/mouth construction.
+- This is a review of the production composition only. It is not a visual pass for either redesign candidate, and the six stills do not prove turnaround quality or a full motion-deformation gate.
 
-### Verification status
-- The failure diagnosis is supported by run 63 logs.
-- The Remotion-native QA frame change is committed separately and awaits its new Actions run.
-- The candidate rig mismatch remains unresolved.
-- No new candidate render, turnaround sheet, motion deformation review or visual gate pass is claimed.
+### Candidate/rig evidence
+- Male candidate `characters/male/candidates/character-redesign-v1.svg`: `viewBox="0 0 600 1150"`; male rig coordinate space is 600×900. The candidate's rig-target groups do not expose the pivot transforms required by the existing candidate test.
+- Female candidate remains 600×900 and passes its current candidate ID/pivot test.
+- Adding arbitrary identity transforms would only satisfy a brittle string-level test and would not prove that the paths rotate around anatomically correct joint origins. No such patch was made.
+- The candidate assets have not yet been rendered independently, so no visual claim is made about their final appearance.
+
+### Decision and work disposition
+1. Keep production artwork and rig files unchanged; do not promote either candidate.
+2. Mark CI QA frame generation complete because run 66 produced six non-empty PNG artifacts and the artifact was downloaded/opened.
+3. Keep the candidate-to-rig integration and independent candidate visual inspection open. The male coordinate-space/real-pivot contract remains the highest blocker.
+4. Continue Phase A only. No camera, lighting, background, effects or audio work is authorized.
+
+### Evidence links
+- Workflow run: https://github.com/mdwnatrby-star/ai-production-studio/actions/runs/50539135929
+- QA frames artifact: https://github.com/mdwnatrby-star/ai-production-studio/actions/runs/50539135929
+- Current male candidate: https://github.com/mdwnatrby-star/ai-production-studio/blob/main/characters/male/candidates/character-redesign-v1.svg
+- Current female candidate: https://github.com/mdwnatrby-star/ai-production-studio/blob/main/characters/female/candidates/character-redesign-v1.svg
+
