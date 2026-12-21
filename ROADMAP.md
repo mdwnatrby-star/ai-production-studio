@@ -4,8 +4,8 @@ Status: Phase A is active. The two-character quality gate is NOT passed.
 
 ## Phase A — original character design and deformation readiness
 
-- [ ] Reconcile the male v3 candidate's 600×1150 artwork space with the male rig's 600×900 coordinate space. Do not fake pivot compatibility by adding identity transforms; define and test real joint origins.
-- [ ] Restore a verifiable male candidate-to-rig contract without changing the production male artwork until a reversible candidate passes.
+- [x] Isolate redesign candidates from production rigs with candidate-specific coordinate spaces (male 600×1150; female 600×900) and explicit candidate joint origins.
+- [x] Restore the male candidate-to-rig contract using pivot-preserving SVG groups: absolute artwork is counter-translated inside each pivot group so the artwork remains in place at rest and rotates around the declared joint origin. Production artwork and rigs remain unchanged.
 - [x] Render and visually inspect the current production male/female composition at full resolution using CI QA frames. This does not validate the unintegrated redesign candidates.
 - [ ] Visually render and inspect both latest redesign candidates independently; record exact artifacts and review findings.
 - [ ] Build a distinct female redesign candidate with anatomy, silhouette, face, hands, feet, clothing and identity that are not merely palette variants of the male.
