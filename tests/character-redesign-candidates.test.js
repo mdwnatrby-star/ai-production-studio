@@ -23,7 +23,7 @@ for (const character of ["male", "female"]) {
       assert.equal(Number(transform[2]), joint.pivot[1], character + ": pivot Y mismatch for " + name);
       if (rig.candidateCoordinateMode === "absolute") {
         const index = svg.indexOf(tag) + tag.length;
-        const inner = svg.slice(index).match(/^<g transform="translate\((-?[0-9.]+) (-?[0-9.]+)\)">/);
+        const inner = svg.slice(index).match(/^\\s*<g transform="translate\((-?[0-9.]+) (-?[0-9.]+)\)">/);
         assert.ok(inner, character + ": absolute artwork needs inverse pivot compensation for " + name);
         assert.equal(Number(inner[1]), -joint.pivot[0]);
         assert.equal(Number(inner[2]), -joint.pivot[1]);
