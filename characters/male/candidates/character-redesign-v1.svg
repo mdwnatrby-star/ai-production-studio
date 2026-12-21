@@ -57,7 +57,7 @@
 <path d="M270 225 Q275 266 261 294 Q279 316 300 316 Q321 316 339 294 Q325 266 330 225Z" fill="url(#skin)" class="line"/>
 </g></g>
 <!-- head: human oval, jaw, ears and detailed face -->
-<g id="head" transform="translate(300 248)"><g transform="translate(-300 -248)">
+<g id="head" transform="translate(300 248) scale(0.72)"><g transform="translate(-300 -248)">
 <path d="M225 105 Q225 44 269 28 Q300 15 331 28 Q375 44 375 105 L369 170 Q362 222 330 247 Q315 259 300 259 Q285 259 270 247 Q238 222 231 170Z" fill="url(#skin)" class="line"/>
 <path d="M230 112 Q207 103 205 126 Q203 153 230 163 M370 112 Q393 103 395 126 Q397 153 370 163" fill="url(#skin)" class="line"/>
 <path d="M216 111 Q203 66 235 37 Q260 8 304 13 Q354 13 379 50 Q395 75 384 116 Q365 91 343 89 Q316 88 300 68 Q282 94 250 94 Q231 94 216 111Z" fill="url(#hair)" class="line"/>
