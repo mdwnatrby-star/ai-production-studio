@@ -34,3 +34,27 @@
 - Current male candidate: https://github.com/mdwnatrby-star/ai-production-studio/blob/main/characters/male/candidates/character-redesign-v1.svg
 - Current female candidate: https://github.com/mdwnatrby-star/ai-production-studio/blob/main/characters/female/candidates/character-redesign-v1.svg
 
+
+## 2026-12-21 — Candidate rig coordinate contract isolated from production rigs
+
+### Starting evidence
+- Current main HEAD before this cycle: 3ebeaca86ae7666cee73fbc294abf0513255b823.
+- Workflow run 68 (50670599468) completed: Remotion render and six QA PNGs succeeded; engine tests failed 1 of 38.
+- The sole failure was the redesign candidate contract test: the male candidate lacked the required torso pivot transform. Existing production rig/SVG contract tests passed.
+- Male candidate viewBox was 600×1150 while the production male rig coordinateSpace was 600×900. The candidate is a separate asset and should not be forced into the production rig's coordinate space.
+
+### Change
+- Added candidate-only rig manifests for male and female; production rig manifests and production SVGs were not changed.
+- Male candidate rig declares 600×1150 and candidate-specific joint pivots. Its artwork uses absolute SVG coordinates, so each rig group now has a translate(pivot) wrapper and a matching inner translate(-pivot) compensation. This preserves the rest pose while making the declared joint origin the rotation center.
+- Female candidate rig is a separate candidate manifest at 600×900; its existing local-coordinate translated groups remain unchanged.
+- Reworked candidate tests to use candidate-specific manifests and verify viewBox/rig coordinate equality, target IDs, exact pivot translations and male inverse pivot compensation.
+
+### Validation status
+- Baseline workflow before changes: 37/38 tests passed; male candidate pivot test failed.
+- The latest push triggers a new Actions run. Post-change test/render outcomes are not yet available and are not claimed here.
+- Independent candidate rendering and visual inspection remain open. Existing CI still renders the production composition, not candidate turnaround sheets or candidate deformation poses.
+- This contract repair does not establish art quality or pass the two-character gate.
+
+### Decision
+- Keep both production designs and production rigs unchanged.
+- Continue Phase A only. Next task: render both redesign candidates independently, inspect them, then address the weakest visible anatomy/hand/foot details and test candidate pose deformation.
