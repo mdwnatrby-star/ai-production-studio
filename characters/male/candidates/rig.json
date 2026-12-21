@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "character": "male",
-  "asset": "../design/character.svg",
+  "asset": "./character-redesign-v1.svg",
   "coordinateSpace": {
     "width": 600,
     "height": 1150
@@ -155,5 +155,6 @@
       "bendDirection": -1
     }
   },
-  "candidateCoordinateMode": "absolute"
+  "candidateCoordinateMode": "absolute",
+  "pivotStatus": "provisional; structural alignment checked, anatomical placement and deformation not yet visually validated"
 }
