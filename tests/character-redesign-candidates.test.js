@@ -1,17 +1,33 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-const read = p => readFile(new URL(p, import.meta.url), "utf8");
-for (const character of ["male", "female"]) test(character + " candidate keeps rig IDs and pivots", async () => {
- const rig = JSON.parse(await read("../characters/" + character + "/rig/rig.json"));
- const svg = await read("../characters/" + character + "/candidates/character-redesign-v1.svg");
- for (const part of rig.parts) assert.match(svg, new RegExp('<g id="' + part + '"'));
- for (const joint of Object.values(rig.joints)) if (joint.target) {
-  const block = svg.split('<g id="' + joint.target + '"')[1]?.split(">")[0] || "";
-  assert.ok(block.includes('transform="translate('), joint.target + " transform missing");
-  const nums = block.match(/translate\(([-\d.]+)\s+([-\d.]+)\)/);
-  assert.ok(nums, joint.target + " pivot missing");
-  assert.equal(Number(nums[1]), joint.pivot[0]);
-  assert.equal(Number(nums[2]), joint.pivot[1]);
- }
-});
+const read = (p) => readFile(new URL(p, import.meta.url), "utf8");
+for (const character of ["male", "female"]) {
+  test(character + " redesign candidate has a coordinate-matched, pivot-preserving rig", async () => {
+    const rig = JSON.parse(await read("../characters/" + character + "/candidates/rig.json"));
+    const svg = await read("../characters/" + character + "/candidates/character-redesign-v1.svg");
+    const viewBox = svg.match(/viewBox="0 0 ([0-9.]+) ([0-9.]+)"/);
+    assert.ok(viewBox, character + ": numeric viewBox required");
+    assert.equal(Number(viewBox[1]), rig.coordinateSpace.width, character + ": width mismatch");
+    assert.equal(Number(viewBox[2]), rig.coordinateSpace.height, character + ": height mismatch");
+    const tags = [...svg.matchAll(/<g\b[^>]*\bid="([^"]+)"[^>]*>/g)];
+    const byId = new Map(tags.map(m => [m[1], m[0]]));
+    for (const part of rig.parts) assert.ok(byId.has(part), character + ": missing part #" + part);
+    for (const [name, joint] of Object.entries(rig.joints)) {
+      if (!joint.target) continue;
+      const tag = byId.get(joint.target);
+      assert.ok(tag, character + ": missing target " + joint.target);
+      const transform = tag.match(/transform="translate\((-?[0-9.]+)\s+(-?[0-9.]+)\)"/);
+      assert.ok(transform, character + ": missing pivot transform for " + name);
+      assert.equal(Number(transform[1]), joint.pivot[0], character + ": pivot X mismatch for " + name);
+      assert.equal(Number(transform[2]), joint.pivot[1], character + ": pivot Y mismatch for " + name);
+      if (rig.candidateCoordinateMode === "absolute") {
+        const index = svg.indexOf(tag) + tag.length;
+        const inner = svg.slice(index).match(/^<g transform="translate\((-?[0-9.]+) (-?[0-9.]+)\)">/);
+        assert.ok(inner, character + ": absolute artwork needs inverse pivot compensation for " + name);
+        assert.equal(Number(inner[1]), -joint.pivot[0]);
+        assert.equal(Number(inner[2]), -joint.pivot[1]);
+      }
+    }
+  });
+}
