@@ -61,3 +61,21 @@
 
 ### Clarification — pivot values are provisional
 The candidate manifests now point to their own candidate SVG assets. The male pivot wrappers preserve the artwork's rest pose and provide a mathematically valid rotation origin, but the numeric pivot placements have not yet been validated against visible anatomical landmarks or deformation renders. The female candidate's translated groups likewise have only structural contract evidence. Therefore the candidate pivot-coordinate task remains open in ROADMAP.md; passing the structural contract test must not be interpreted as proof of anatomical pivot quality.
+
+
+## 2026-12-22 — First corrective pass: reduce oversized candidate heads
+
+### Change
+- Updated only the isolated redesign candidate SVGs; production artwork and production rigs were not touched.
+- Reduced the male and female candidate head-group scale to 0.72, retaining each head group's existing placement/pivot transform.
+- This directly targets the oversized-head / childlike proportion problem visible in the previous production QA contact sheet.
+
+### Validation
+- GitHub accepted both source-file commits on `main`.
+- No candidate render or automated test result is available yet for these two commits. The new proportions are therefore not visually approved and the art gate remains NOT passed.
+- Female body-height and full-body proportion review remains open; shrinking the head alone does not prove adult human proportions.
+- Next action: render both candidate SVGs independently at full resolution, inspect them, then adjust body/leg proportions and anatomical pivots based on the actual images.
+
+### Commits
+- Male candidate: `b28a9e161118a41e10634e3ddd1510800883e54c`
+- Female candidate: `9122ba5e124d155a7ecfcdf392257cb0d5753fb0`
