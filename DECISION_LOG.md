@@ -58,3 +58,6 @@
 ### Decision
 - Keep both production designs and production rigs unchanged.
 - Continue Phase A only. Next task: render both redesign candidates independently, inspect them, then address the weakest visible anatomy/hand/foot details and test candidate pose deformation.
+
+### Clarification — pivot values are provisional
+The candidate manifests now point to their own candidate SVG assets. The male pivot wrappers preserve the artwork's rest pose and provide a mathematically valid rotation origin, but the numeric pivot placements have not yet been validated against visible anatomical landmarks or deformation renders. The female candidate's translated groups likewise have only structural contract evidence. Therefore the candidate pivot-coordinate task remains open in ROADMAP.md; passing the structural contract test must not be interpreted as proof of anatomical pivot quality.
