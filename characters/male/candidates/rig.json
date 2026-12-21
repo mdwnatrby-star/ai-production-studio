@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "character": "male",
+  "asset": "../design/character.svg",
+  "coordinateSpace": {
+    "width": 600,
+    "height": 1150
+  },
+  "parts": [
+    "leg-left",
+    "leg-right",
+    "arm-left-upper",
+    "arm-right-upper",
+    "arm-left-forearm",
+    "arm-right-forearm",
+    "torso",
+    "neck",
+    "head"
+  ],
+  "joints": {
+    "root": {
+      "target": null,
+      "parent": null,
+      "pivot": [
+        300,
+        610
+      ]
+    },
+    "torso": {
+      "target": "torso",
+      "parent": "root",
+      "pivot": [
+        300,
+        460
+      ],
+      "limits": [
+        -12,
+        12
+      ]
+    },
+    "neck": {
+      "target": "neck",
+      "parent": "torso",
+      "pivot": [
+        300,
+        294
+      ],
+      "limits": [
+        -10,
+        10
+      ]
+    },
+    "head": {
+      "target": "head",
+      "parent": "torso",
+      "pivot": [
+        300,
+        248
+      ],
+      "limits": [
+        -28,
+        28
+      ]
+    },
+    "armLeft": {
+      "target": "arm-left-upper",
+      "parent": "torso",
+      "pivot": [
+        198,
+        350
+      ],
+      "limits": [
+        -95,
+        110
+      ]
+    },
+    "armRight": {
+      "target": "arm-right-upper",
+      "parent": "torso",
+      "pivot": [
+        402,
+        350
+      ],
+      "limits": [
+        -110,
+        95
+      ]
+    },
+    "forearmLeft": {
+      "target": "arm-left-forearm",
+      "parent": "armLeft",
+      "pivot": [
+        132,
+        560
+      ],
+      "limits": [
+        -145,
+        145
+      ]
+    },
+    "forearmRight": {
+      "target": "arm-right-forearm",
+      "parent": "armRight",
+      "pivot": [
+        468,
+        560
+      ],
+      "limits": [
+        -145,
+        145
+      ]
+    },
+    "legLeft": {
+      "target": "leg-left",
+      "parent": "root",
+      "pivot": [
+        260,
+        600
+      ],
+      "limits": [
+        -55,
+        65
+      ]
+    },
+    "legRight": {
+      "target": "leg-right",
+      "parent": "root",
+      "pivot": [
+        340,
+        600
+      ],
+      "limits": [
+        -65,
+        55
+      ]
+    }
+  },
+  "ik": {
+    "rightHand": {
+      "shoulder": "armRight",
+      "elbow": "forearmRight",
+      "length1": 225,
+      "length2": 140,
+      "restAngle1": 67,
+      "restAngle2": 41,
+      "bendDirection": 1
+    },
+    "leftHand": {
+      "shoulder": "armLeft",
+      "elbow": "forearmLeft",
+      "length1": 225,
+      "length2": 140,
+      "restAngle1": 113,
+      "restAngle2": -41,
+      "bendDirection": -1
+    }
+  },
+  "candidateCoordinateMode": "absolute"
+}
