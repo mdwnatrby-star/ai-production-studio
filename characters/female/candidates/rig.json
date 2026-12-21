@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "character": "female",
-  "asset": "../design/character.svg",
+  "asset": "./character-redesign-v1.svg",
   "coordinateSpace": {
     "width": 600,
     "height": 900
@@ -181,5 +181,6 @@
       "bendDirection": -1
     }
   },
-  "candidateCoordinateMode": "local"
+  "candidateCoordinateMode": "local",
+  "pivotStatus": "provisional; structural alignment checked, anatomical placement and deformation not yet visually validated"
 }
