@@ -79,3 +79,35 @@ The candidate manifests now point to their own candidate SVG assets. The male pi
 ### Commits
 - Male candidate: `b28a9e161118a41e10634e3ddd1510800883e54c`
 - Female candidate: `9122ba5e124d155a7ecfcdf392257cb0d5753fb0`
+
+
+## 2026-12-22 — Candidate rig test parser corrected after CI exposed false negatives
+
+### Starting evidence
+- Current main before this change: 51c2ba2f4df761be28ff50f905851d7948068925.
+- Workflow run 50923240293 completed with failure. The Remotion render job succeeded and uploaded its MP4 and six QA-frame artifact files; the engine test job failed 2 of 38 tests.
+- Exact failures:
+  - Male candidate: test could not match the inverse-pivot compensation group.
+  - Female candidate: test rejected the head pivot transform.
+- Inspection of both candidate SVGs and rig manifests showed two parser limitations: the test's whitespace matcher was over-escaped, and its pivot matcher rejected a valid transform when a scale transform followed the translation. The female SVG uses translate plus scale for the head and legs.
+- The female candidate SVG viewBox and rig coordinate space are both 600×1050; ROADMAP had stale 600×900 metadata.
+
+### Change
+- Updated tests/character-redesign-candidates.test.js to parse whitespace correctly, accept an optional scale following the pivot translation, and validate the absolute-artwork inverse translation for the male candidate.
+- Corrected the female candidate dimensions in ROADMAP from 600×900 to 600×1050 and clarified that the candidate still needs a substantive anatomy/identity rebuild.
+- No candidate artwork or production artwork was modified.
+
+### Validation limits
+- The test correction is committed, but its new CI run has not yet completed. No test pass is claimed.
+- The successful Remotion job in run 50923240293 rendered the existing production composition. It did not independently render either redesign candidate, so it is not candidate visual evidence.
+- Neither candidate has been opened as an independently rendered image in this cycle. The two-character art gate remains NOT passed.
+- Current candidate SVG review by source inspection indicates the female candidate still has highly simplified limb/hand construction and stretched leg groups; this requires actual independent renders and pose tests before any acceptance. The male candidate likewise remains unvalidated visually and under deformation.
+
+### Decision
+- Treat the 2 CI failures as test-parser defects, not evidence that the character artwork or rig deformation is correct.
+- Preserve candidate and production assets. Continue Phase A only.
+- Next required work: inspect the new CI result, then independently render both candidate SVGs and produce pose/deformation evidence. Do not promote either candidate or open later production stages.
+
+### Evidence
+- Failing run: https://github.com/mdwnatrby-star/ai-production-studio/actions/runs/50923240293
+- Test correction commit: https://github.com/mdwnatrby-star/ai-production-studio/commit/1d3dfe16e719b771468e1310a624996f0586eee0
