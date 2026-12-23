@@ -11,6 +11,8 @@ Status: Phase A is active. The two-character quality gate is NOT passed.
 - [ ] Visually render and inspect both latest redesign candidates independently; current CI render still targets production artwork, not these candidate SVGs.
 - [ ] Rebuild the female redesign candidate with complete adult anatomy, a coherent silhouette, detailed hands/feet, and a distinct identity; current candidate is still provisional.
 - [ ] Produce per-character turnaround sheets: front, side, three-quarter, back, face close-up, hand close-up and foot close-up.
+- [ ] Add independently addressable hand/wrist targets and verify the IK endpoint reaches the hand artwork for both candidates.
+- [ ] Add a candidate-only render/pose QA path whose image artifacts can be retrieved and visually inspected independently of the production composition.
 - [ ] Exercise both candidates through elbow bend, knee bend, raised arm, walk cycle and weight shift; inspect deformation and silhouette continuity.
 - [ ] Pass the art gate only after visual review and motion tests establish coherent, distinctive, appealing human-cartoon characters without major deformation.
 
