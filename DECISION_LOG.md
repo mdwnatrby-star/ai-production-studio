@@ -111,3 +111,29 @@ The candidate manifests now point to their own candidate SVG assets. The male pi
 ### Evidence
 - Failing run: https://github.com/mdwnatrby-star/ai-production-studio/actions/runs/50923240293
 - Test correction commit: https://github.com/mdwnatrby-star/ai-production-studio/commit/1d3dfe16e719b771468e1310a624996f0586eee0
+
+
+## 2026-12-23 — CI recovered; candidate-specific visual evidence still unavailable
+
+### Starting state and verification
+- Inspected current `main`: HEAD `edfe3e312ac2eb108fc18ba019ddfe9e77006d9f`.
+- Read the current ROADMAP, this decision log, package scripts, candidate SVGs, candidate rig manifests, candidate contract tests and CI workflow.
+- The repository's actual test command is `npm test` (Node's built-in test runner), not the suggested Python unittest command. The current GitHub Actions run 51154856247 completed successfully on 2026-12-22.
+- The engine-test log reports 38 tests, 38 passed, 0 failed.
+- The Remotion job succeeded, rendered the existing production composition, and uploaded six QA PNGs plus an MP4. This workflow still renders `characters/*/design/character.svg`, not the redesign candidates.
+
+### Candidate source/rig inspection (not a visual approval)
+- Both candidate rigs omit independently addressable hand/wrist targets from their `parts` and `joints` lists, although hand artwork is present as separate SVG geometry. The current two-bone IK endpoints therefore do not establish independent hand articulation.
+- The female candidate still uses a single torso silhouette, separately drawn arm segments and hand shapes, and vertically scaled leg groups. Its candidate rig describes these as articulated pieces, but no candidate-specific pose render has demonstrated seam continuity or anatomical deformation.
+- These are source-level findings only. No rendered candidate image was successfully opened in this run; no visual or motion-quality claim is made.
+
+### Artifact access limitation
+- The successful run exposes the artifact names and metadata: `two-character-visual-qa-frames` and `two-character-demo-mp4`.
+- The connected GitHub interface returned artifact metadata but not the binary image files. The image inspection channel rejected remote SVG URLs and does not accept SVG as an image payload. Consequently, I could not open the CI PNGs or produce a candidate visual review in this run.
+- No candidate redesign, rig promotion, or production-art replacement was made without visual verification.
+
+### Decision and next action
+1. Keep the two-character gate closed and preserve production assets.
+2. Treat 38/38 as a code-test result only; it is not a character-art pass.
+3. Next highest-priority engineering task: add explicit candidate hand/wrist articulation contracts and a candidate-only render/pose QA path that produces retrievable image files. Then open and inspect the actual candidate sheets and deformation poses before redesign approval.
+4. Do not proceed to camera, lighting, backgrounds, effects or audio.
