@@ -16,6 +16,13 @@ for (const character of ["male", "female"]) {
     const byId = new Map(tags.map(m => [m[1], m[0]]));
     for (const part of rig.parts) assert.ok(byId.has(part), character + ": missing part #" + part);
 
+    if (character === "female") {
+      assert.match(byId.get("head"), /transform="translate\(300 252\) scale\(0\.72\)"/,
+        "female head must retain readable scale and overlap the neck zone");
+      assert.match(byId.get("ponytail"), /transform="translate\(365 175\)"/,
+        "female ponytail must be repositioned to attach behind the head");
+    }
+
     for (const [name, joint] of Object.entries(rig.joints)) {
       if (!joint.target) continue;
       const tag = byId.get(joint.target);
