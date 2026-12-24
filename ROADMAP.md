@@ -8,11 +8,12 @@ Status: Phase A is active. The two-character quality gate is NOT passed.
 - [x] Add candidate pivot transforms without changing the rest pose; male absolute artwork is counter-translated inside each pivot group.
 - [ ] Validate candidate pivot locations against anatomical landmarks through rendered elbow, shoulder, neck, hip and knee deformation tests; current candidate pivots are provisional. Production artwork and rigs remain unchanged.
 - [x] Render and visually inspect the current production male/female composition at full resolution using CI QA frames. This does not validate the unintegrated redesign candidates.
-- [ ] Visually render and inspect both latest redesign candidates independently; current CI render still targets production artwork, not these candidate SVGs.
+- [x] Render both latest redesign candidates in a candidate-only neutral Remotion composition, retrieve the PNG artifact, and inspect it visually on 2026-12-24. This is a single neutral front view, not a turnaround or motion pass.
 - [ ] Rebuild the female redesign candidate with complete adult anatomy, a coherent silhouette, detailed hands/feet, and a distinct identity; current candidate is still provisional.
 - [ ] Produce per-character turnaround sheets: front, side, three-quarter, back, face close-up, hand close-up and foot close-up.
 - [ ] Add independently addressable hand/wrist targets and verify the IK endpoint reaches the hand artwork for both candidates.
-- [ ] Add a candidate-only render/pose QA path whose image artifacts can be retrieved and visually inspected independently of the production composition.
+- [x] Add a candidate-only neutral artwork render path and publish its PNG artifact independently of the production composition.
+- [ ] Extend candidate QA to pose renders and deformation checks; the current candidate composition does not apply candidate rigs or poses.
 - [ ] Exercise both candidates through elbow bend, knee bend, raised arm, walk cycle and weight shift; inspect deformation and silhouette continuity.
 - [ ] Pass the art gate only after visual review and motion tests establish coherent, distinctive, appealing human-cartoon characters without major deformation.
 
