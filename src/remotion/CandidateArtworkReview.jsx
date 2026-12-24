@@ -1,5 +1,5 @@
 import React from "react";
-import {AbsoluteFill,registerRoot,Composition} from "remotion";
+import {AbsoluteFill} from "remotion";
 import {maleCandidateSvg,femaleCandidateSvg} from "./candidate-assets.generated.js";
 
 function Candidate({markup,label}) {
@@ -14,5 +14,3 @@ export const CandidateArtworkReview=()=> <AbsoluteFill style={{background:"#edf0
   <Candidate markup={femaleCandidateSvg} label="FEMALE CANDIDATE"/>
   <div style={{position:"absolute",bottom:28,left:0,right:0,textAlign:"center",fontFamily:"Arial,sans-serif",fontSize:18,color:"#64748b"}}>Neutral candidate artwork • source SVGs • no production rig deformation applied</div>
 </AbsoluteFill>;
-const Root=()=> <><Composition id="TwoCharacterDemo" component={CandidateArtworkReview} durationInFrames={1} fps={1} width={1080} height={1920}/><Composition id="CandidateArtworkReview" component={CandidateArtworkReview} durationInFrames={1} fps={1} width={1080} height={1920}/></>;
-registerRoot(Root);
