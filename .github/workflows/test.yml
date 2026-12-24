@@ -24,6 +24,8 @@ jobs:
       - run: npm install --no-audit --no-fund
       - name: Generate Remotion SVG assets
         run: npm run prerender
+      - name: Generate isolated redesign candidate assets
+        run: node scripts/sync-candidate-assets.js
       - run: npm run render
       - name: Verify MP4 exists and is non-empty
         run: test -s outputs/two-character-demo.mp4
@@ -33,6 +35,14 @@ jobs:
           npx remotion render src/remotion/index.jsx TwoCharacterDemo outputs/qa-frames --frames=0,30,60,90,120,147 --image-format=png
           test "$(find outputs/qa-frames -maxdepth 1 -type f -name '*.png' | wc -l)" -eq 6
           find outputs/qa-frames -maxdepth 1 -type f -name '*.png' -size +0c -print -quit | grep -q .
+      - name: Render isolated candidate artwork sheet
+        run: npx remotion render src/remotion/index.jsx CandidateArtworkReview outputs/candidate-qa/candidates.png --image-format=png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: redesign-candidate-artwork
+          path: outputs/candidate-qa/candidates.png
+          if-no-files-found: error
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
           name: two-character-demo-mp4
