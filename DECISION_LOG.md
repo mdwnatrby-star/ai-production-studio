@@ -137,3 +137,35 @@ The candidate manifests now point to their own candidate SVG assets. The male pi
 2. Treat 38/38 as a code-test result only; it is not a character-art pass.
 3. Next highest-priority engineering task: add explicit candidate hand/wrist articulation contracts and a candidate-only render/pose QA path that produces retrievable image files. Then open and inspect the actual candidate sheets and deformation poses before redesign approval.
 4. Do not proceed to camera, lighting, backgrounds, effects or audio.
+
+
+## 2026-12-24 — First independent visual render of redesign candidates
+
+### Starting state and verification
+- Rechecked `main`; starting HEAD was `e1be5193f6e823aebc9353e013f5e9582a8d99ef`.
+- Read the current roadmap, decision log, package scripts, candidate SVGs, candidate rig JSON files, candidate contract test, Remotion entrypoint, production composition, and CI workflow.
+- The repository's actual test command is `npm test` (`node --test tests/*.test.js`). The latest completed baseline CI on the starting HEAD was successful; its engine-tests and Remotion-render jobs both passed.
+- Retrieved and opened the existing production QA artifact. It showed the legacy production characters, confirming it was not evidence for the redesign candidates.
+
+### Candidate render path
+- Added a candidate-only Remotion composition and an asset-sync script that reads the two candidate SVG source files. The workflow now renders and uploads a separate `redesign-candidate-artwork` PNG artifact.
+- The first CI attempts exposed two workflow mistakes (missing generated candidate asset in an earlier commit run, then an invalid PNG codec invocation). Corrected the workflow to render a one-frame PNG sequence using Remotion's `--frames=0 --image-format=png` path.
+- Final verification run: `51652007579`, completed successfully. `engine-tests`: 38 passed, 0 failed. `remotion-render`: successful, including the candidate-only frame.
+- Retrieved artifact `redesign-candidate-artwork` (artifact ID `17795281460`) and opened `element-0.png`.
+
+### Visual finding and source correction
+- The first candidate render exposed a severe female-candidate assembly defect: the head was visibly detached from the neck and the ponytail was detached from the head. This defect was not apparent from the previous test-only evidence.
+- Repositioned and enlarged the female head group from `translate(300 220) scale(0.50)` to `translate(300 252) scale(0.72)`; moved the ponytail from `translate(390 126)` to `translate(365 175)`.
+- Updated the female candidate rig pivots to match the revised head and ponytail origins. Added regression assertions for these transforms.
+- Re-rendered and opened the final candidate sheet. The head/neck and ponytail/head connections now visually overlap and read as attached in the neutral front view.
+
+### Remaining quality failures
+- The male candidate reads as a coherent stylized human in this neutral front view, but its rig has not been tested through candidate-specific deformation.
+- The female candidate is improved, but its lower-body/hand detail, side/three-quarter/back views, and articulation remain unverified. The present render is not a character-sheet set.
+- The candidate artwork render is static; it does not apply candidate rigs. No claims are made about elbow/knee deformation, walking, weight shift, or IK endpoint accuracy.
+- The two-character art gate remains NOT PASSED. Production artwork and production rigs remain unchanged.
+
+### Decision
+1. Keep the candidate-only neutral artwork render as a permanent QA path.
+2. Keep the female head/neck and ponytail alignment correction.
+3. Next, build candidate-specific pose rendering with rig application and validate hand/wrist endpoints, elbow/knee bends, raised arms, walk and weight shift. Produce turnaround views before any production promotion.
