@@ -36,11 +36,11 @@ jobs:
           test "$(find outputs/qa-frames -maxdepth 1 -type f -name '*.png' | wc -l)" -eq 6
           find outputs/qa-frames -maxdepth 1 -type f -name '*.png' -size +0c -print -quit | grep -q .
       - name: Render isolated candidate artwork sheet
-        run: npx remotion render src/remotion/index.jsx CandidateArtworkReview outputs/candidate-qa/candidates.png --codec=png
+        run: npx remotion render src/remotion/index.jsx CandidateArtworkReview outputs/candidate-qa --frames=0 --image-format=png
       - uses: actions/upload-artifact@v4
         with:
           name: redesign-candidate-artwork
-          path: outputs/candidate-qa/candidates.png
+          path: outputs/candidate-qa/*.png
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v4
