@@ -68,8 +68,8 @@
       "target": "ponytail",
       "parent": "head",
       "pivot": [
-        390,
-        126
+        365,
+        175
       ],
       "limits": [
         -35,
