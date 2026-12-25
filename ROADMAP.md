@@ -11,7 +11,7 @@ Status: Phase A is active. The two-character quality gate is NOT passed.
 - [x] Render both latest redesign candidates in a candidate-only neutral Remotion composition, retrieve the PNG artifact, and inspect it visually on 2026-12-24. This is a single neutral front view, not a turnaround or motion pass.
 - [ ] Rebuild the female redesign candidate with complete adult anatomy, a coherent silhouette, detailed hands/feet, and a distinct identity; current candidate is still provisional.
 - [ ] Produce per-character turnaround sheets: front, side, three-quarter, back, face close-up, hand close-up and foot close-up.
-- [ ] Add independently addressable hand/wrist targets and verify the IK endpoint reaches the hand artwork for both candidates.
+- [x] Split each candidate hand into an independently addressable SVG target and add a wrist joint parented to its forearm; structural and pose-hierarchy regression tests added on 2026-12-25. This does not yet prove IK endpoint alignment or visual deformation.\n- [ ] Calibrate wrist pivots and verify the IK endpoint reaches the visible hand artwork for both candidates using rendered pose tests.
 - [x] Add a candidate-only neutral artwork render path and publish its PNG artifact independently of the production composition.
 - [ ] Extend candidate QA to pose renders and deformation checks; the current candidate composition does not apply candidate rigs or poses.
 - [ ] Exercise both candidates through elbow bend, knee bend, raised arm, walk cycle and weight shift; inspect deformation and silhouette continuity.
