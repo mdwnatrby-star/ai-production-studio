@@ -196,3 +196,14 @@ The candidate manifests now point to their own candidate SVG assets. The male pi
 - Keep the isolated candidate artwork and candidate rigs separate from production assets.
 - Retain the hand split and wrist joints because they remove a hard limitation: the two hands are now independently addressable.
 - Continue Phase A. Next highest task: render candidate poses using the actual rig engine, inspect the wrist/forearm seams and IK endpoints, then calibrate the hand pivots from measured visible landmarks. Do not open later production stages.
+
+
+### 2026-12-25 validation addendum — wrist target regression and visual style correction
+
+- The first CI run after adding hand targets exposed a test-matcher defect: the new assertion accidentally searched for a literal backslash before the word boundary. Corrected the assertion to check the exact opening target tag.
+- The corrected engine suite completed successfully: 40 tests passed, 0 failed, in run `51835846257`.
+- Retrieved and opened the new neutral candidate artifact from that run. This revealed a real visual regression caused by splitting the shared hand groups: inherited skin-fill styles were lost, rendering all four hands black.
+- Restored explicit skin-fill/stroke styling on the four new hand target groups and added regression assertions so target separation cannot silently remove the hand appearance again.
+- Latest verification run for commit `55583f89d25a16286764a8cebf4947caab50d673`: engine suite completed with 40 passed, 0 failed. The Remotion job had advanced through dependency installation and candidate asset generation; its final render/artifact completion was still in progress at the time of this addendum.
+- The black-hand image is a failed intermediate render, not an accepted result. The post-style-fix image still needs to be retrieved and opened before claiming the visual correction is verified.
+- The candidate-only composition remains a neutral front view and does not apply rig poses. Wrist motion, elbow/knee deformation, turnaround views and IK contact are still unverified.
