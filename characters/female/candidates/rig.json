@@ -14,6 +14,8 @@
     "arm-right-upper",
     "arm-left-forearm",
     "arm-right-forearm",
+    "hand-left",
+    "hand-right",
     "torso",
     "skirt",
     "neck",
@@ -158,6 +160,30 @@
       "limits": [
         -65,
         55
+      ]
+    },
+    "handLeft": {
+      "target": "hand-left",
+      "parent": "forearmLeft",
+      "pivot": [
+        145,
+        665
+      ],
+      "limits": [
+        -75,
+        75
+      ]
+    },
+    "handRight": {
+      "target": "hand-right",
+      "parent": "forearmRight",
+      "pivot": [
+        455,
+        665
+      ],
+      "limits": [
+        -75,
+        75
       ]
     }
   },
