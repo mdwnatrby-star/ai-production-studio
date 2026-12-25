@@ -24,6 +24,7 @@ for (const character of ["male", "female"]) {
       assert.equal(rig.joints[jointName]?.target, target, character + ": wrist joint target mismatch");
       assert.equal(rig.joints[jointName]?.parent, expectedParent, character + ": wrist must follow its forearm");
       assert.ok(byId.get(target).startsWith(`<g id="${target}"`), character + ": hand needs its own transform group");
+      assert.match(byId.get(target), character === "male" ? /fill="url\(#skin\)"/ : /fill="url\(#s\)"/, character + ": hand skin fill must survive target separation");
     }
 
     if (character === "female") {
