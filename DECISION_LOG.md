@@ -169,3 +169,30 @@ The candidate manifests now point to their own candidate SVG assets. The male pi
 1. Keep the candidate-only neutral artwork render as a permanent QA path.
 2. Keep the female head/neck and ponytail alignment correction.
 3. Next, build candidate-specific pose rendering with rig application and validate hand/wrist endpoints, elbow/knee bends, raised arms, walk and weight shift. Produce turnaround views before any production promotion.
+
+
+## 2026-12-25 — Separate candidate hands and add wrist articulation targets
+
+### Starting evidence
+- Rechecked `main`: starting HEAD was `42efd7708d34645ad3f6fafd81ccf63eb0355b0d`.
+- Latest completed baseline workflow on that HEAD: run `51652266275`; engine-tests and Remotion-render both succeeded. The actual test command remains `npm test`.
+- Downloaded and opened the `redesign-candidate-artwork` artifact. It is a neutral front artwork render only; no candidate rig pose was applied. The male candidate has a coherent stylized full-body read in this view. The female candidate still has simplified lower-body/hand construction and an unusually rigid, cutout-like limb presentation. Neither design is approved.
+- Source inspection showed both hand illustrations were grouped as one SVG group per character, so the left and right hands could not be addressed independently by the candidate rigs. Neither candidate rig declared wrist joints.
+
+### Change
+- Split each candidate's combined two-hand SVG group into independent `hand-left` and `hand-right` targets while preserving the existing neutral artwork coordinates through inverse-translation wrappers.
+- Added `handLeft` and `handRight` rig joints, each parented to its corresponding forearm.
+- Added structural assertions for both independent hand targets and their wrist-parent relationships.
+- Added `candidate-wrist-pose.test.js`, which exercises the existing `applyCharacterPose` engine and checks that wrist rotation composes with forearm rotation.
+
+### Validation boundary
+- Baseline before changes was verified by completed CI run `51652266275` (38/38 engine tests and successful render job).
+- Post-change CI is triggered by the latest commits and must complete before this cycle's test result is reported.
+- No new candidate pose image has been rendered or visually inspected in this cycle. The new wrist joints are structural/engine-level progress, not proof of natural wrist deformation or correct IK hand contact.
+- Wrist pivot calibration, IK endpoint-to-hand alignment, elbow/knee/shoulder deformation, turnaround sheets, walk and weight-shift tests remain open.
+- Production character artwork and production rigs remain untouched.
+
+### Decision
+- Keep the isolated candidate artwork and candidate rigs separate from production assets.
+- Retain the hand split and wrist joints because they remove a hard limitation: the two hands are now independently addressable.
+- Continue Phase A. Next highest task: render candidate poses using the actual rig engine, inspect the wrist/forearm seams and IK endpoints, then calibrate the hand pivots from measured visible landmarks. Do not open later production stages.
