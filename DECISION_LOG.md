@@ -204,6 +204,7 @@ The candidate manifests now point to their own candidate SVG assets. The male pi
 - The corrected engine suite completed successfully: 40 tests passed, 0 failed, in run `51835846257`.
 - Retrieved and opened the new neutral candidate artifact from that run. This revealed a real visual regression caused by splitting the shared hand groups: inherited skin-fill styles were lost, rendering all four hands black.
 - Restored explicit skin-fill/stroke styling on the four new hand target groups and added regression assertions so target separation cannot silently remove the hand appearance again.
-- Latest verification run for commit `55583f89d25a16286764a8cebf4947caab50d673`: engine suite completed with 40 passed, 0 failed. The Remotion job had advanced through dependency installation and candidate asset generation; its final render/artifact completion was still in progress at the time of this addendum.
-- The black-hand image is a failed intermediate render, not an accepted result. The post-style-fix image still needs to be retrieved and opened before claiming the visual correction is verified.
+- Latest full verification run: `51836002886`, completed successfully on 2026-12-25. Engine suite: 40 passed, 0 failed. Production render and candidate artwork render both succeeded; all three artifacts were uploaded.
+- Retrieved and opened the post-style-fix candidate artifact (`redesign-candidate-artwork`, artifact ID `17866799763`). Both characters' hand skin fills and outlines are restored. This confirms the neutral artwork appearance correction only; no rig pose is applied in this image.
+- The black-hand image from artifact `17868625294` is retained as a failed intermediate QA result, not an accepted result.
 - The candidate-only composition remains a neutral front view and does not apply rig poses. Wrist motion, elbow/knee deformation, turnaround views and IK contact are still unverified.
