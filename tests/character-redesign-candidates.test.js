@@ -16,6 +16,16 @@ for (const character of ["male", "female"]) {
     const byId = new Map(tags.map(m => [m[1], m[0]]));
     for (const part of rig.parts) assert.ok(byId.has(part), character + ": missing part #" + part);
 
+    for (const side of ["left", "right"]) {
+      const target = "hand-" + side;
+      assert.ok(byId.has(target), character + ": each hand must be independently addressable");
+      const jointName = side === "left" ? "handLeft" : "handRight";
+      const expectedParent = side === "left" ? "forearmLeft" : "forearmRight";
+      assert.equal(rig.joints[jointName]?.target, target, character + ": wrist joint target mismatch");
+      assert.equal(rig.joints[jointName]?.parent, expectedParent, character + ": wrist must follow its forearm");
+      assert.match(byId.get(target), /<g\\b[^>]*>/, character + ": hand needs its own transform group");
+    }
+
     if (character === "female") {
       assert.match(byId.get("head"), /transform="translate\(300 252\) scale\(0\.72\)"/,
         "female head must retain readable scale and overlap the neck zone");
