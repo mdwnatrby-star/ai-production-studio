@@ -263,3 +263,8 @@ The candidate manifests now point to their own candidate SVG assets. The male pi
 - Do not calibrate the IK endpoint alone and call the arm solved: the actual failure is attachment continuity and pose composition. Rebuild arm attachment geometry/rig hierarchy so shoulder caps overlap the torso across rotations, calibrate elbow/wrist origins from visible landmarks, and constrain bilateral poses to avoid self-intersection.
 - Next structural blocker after arms: split each leg into thigh and calf artwork with a knee pivot; whole-leg rotation is insufficient for gait.
 - Continue Phase A. Art gate remains NOT PASSED; no production assets were replaced and no later production stages are opened.
+
+
+### Final test correction status — 2026-12-26
+- The first two runs after extending the pose tests failed because the transform assertion used an invalid over-escaped regex. This was a test-source syntax defect, not an engine failure. Replaced the regex assertion by a direct `startsWith("translate(")` and `includes(") rotate(")` check, then rewrote the test file cleanly in commit `be94fcb09df2ede0aa5fe9f7f82b8088c8bd8754`.
+- CI run `51999267542` on that commit reports engine-tests completed successfully: 42 tests, 42 passed, 0 failed. The Remotion render job is still in progress at the time of this addendum; its completion is not claimed.
