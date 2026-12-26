@@ -37,6 +37,18 @@ jobs:
           find outputs/qa-frames -maxdepth 1 -type f -name '*.png' -size +0c -print -quit | grep -q .
       - name: Render isolated candidate artwork sheet
         run: npx remotion render src/remotion/index.jsx CandidateArtworkReview outputs/candidate-qa --frames=0 --image-format=png
+      - name: Render candidate rig pose QA frames
+        run: |
+          mkdir -p outputs/candidate-pose-qa
+          npx remotion render src/remotion/index.jsx CandidatePoseReview outputs/candidate-pose-qa --frames=0,30,60,90,120,150 --image-format=png
+          test "$(find outputs/candidate-pose-qa -maxdepth 1 -type f -name '*.png' | wc -l)" -eq 6
+          find outputs/candidate-pose-qa -maxdepth 1 -type f -name '*.png' -size +0c -print -quit | grep -q .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-rig-pose-qa
+          path: outputs/candidate-pose-qa/*.png
+          if-no-files-found: error
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
           name: redesign-candidate-artwork
