@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {candidatePoseSuite} from "../src/engine/candidate-pose-suite.js";
 import {solveTwoBoneIK} from "../src/engine/ik.js";
+import {applyCharacterPose} from "../src/engine/svg-rig.js";
+globalThis.CSS ??= {escape:value=>value};
 
 for (const character of ["male","female"]) {
   test(character+" candidate pose suite only addresses joints present in its rig",async()=>{
@@ -22,6 +24,12 @@ for (const character of ["male","female"]) {
         assert.ok(Math.hypot(solved.reached.x-target.x,solved.reached.y-target.y)<0.001,character+": IK endpoint must reach "+name);
         assert.equal(solved.clamped,false,character+": QA target must be within the authored chain reach");
       }
+    }
+    for(const pose of candidatePoseSuite) {
+      const elements=new Map(Object.values(rig.joints).filter(j=>j.target).map(j=>[j.target,{attributes:{},setAttribute(name,value){this.attributes[name]=value;}}]));
+      const svg={querySelector(selector){return elements.get(selector.slice(1))??null;}};
+      assert.doesNotThrow(()=>applyCharacterPose(svg,rig,{root:pose.root,joints:pose.joints,ik:pose.ik}),character+": engine rejected pose "+pose.id);
+      for(const element of elements.values()) assert.match(element.attributes.transform,/^translate\\(.+\\) rotate\\(/,character+": pose "+pose.id+" must produce valid target transforms");
     }
     assert.equal(Object.keys(rig.joints).some(name=>/knee/i.test(name)),false,
       character+": current rig must not claim knee articulation that is not modeled");
