@@ -208,3 +208,38 @@ The candidate manifests now point to their own candidate SVG assets. The male pi
 - Retrieved and opened the post-style-fix candidate artifact (`redesign-candidate-artwork`, artifact ID `17866799763`). Both characters' hand skin fills and outlines are restored. This confirms the neutral artwork appearance correction only; no rig pose is applied in this image.
 - The black-hand image from artifact `17868625294` is retained as a failed intermediate QA result, not an accepted result.
 - The candidate-only composition remains a neutral front view and does not apply rig poses. Wrist motion, elbow/knee deformation, turnaround views and IK contact are still unverified.
+
+
+## 2026-12-26 — Candidate rig pose QA path added; knee articulation blocker confirmed
+
+### Starting evidence
+- Rechecked `main`: HEAD before this cycle was `25050123f16053e7a8c6749ca8db25dc6763ea74`.
+- Read `ROADMAP.md`, `DECISION_LOG.md`, `package.json`, candidate SVGs and rig manifests, the existing candidate render component, `svg-rig.js`, `ik.js`, wrist tests and CI workflow.
+- The latest completed baseline workflow on the starting HEAD was run `51836176527`: engine-tests and Remotion-render both succeeded. Repository test command is `npm test`; baseline CI reported 40 passing tests.
+- Retrieved artifact `redesign-candidate-artwork` (ID `17868511661`) and opened `element-0.png`. This is still a neutral front composition. Both figures read as distinct stylized cartoon humans, but the female silhouette remains noticeably cut-out/rigid, her hands and feet are simplified, and neither character has any pose-deformation evidence.
+
+### Rig diagnosis
+- Both candidate rigs have upper-arm, forearm and wrist targets and two-bone arm IK.
+- Both rigs have only one target per entire leg (`legLeft`, `legRight`). There are no thigh/calf split targets or knee joints. Therefore a real knee bend or convincing walk cycle cannot be tested without first changing the artwork and rig hierarchy; rotating the whole leg would only fake a hip swing.
+- Existing `applyCharacterPose` applies rig transforms to actual SVG target groups and supports IK, so the next QA path can reuse the engine rather than duplicating transform logic.
+
+### Changes
+- Added `src/engine/candidate-pose-suite.js` with six deterministic cases: neutral, elbow/wrist flex, raised arms, two-bone reach, whole-leg swing and weight shift.
+- Added `src/remotion/CandidatePoseReview.jsx`, which loads both candidate SVGs and candidate rig manifests, then applies each case through the existing `applyCharacterPose` engine.
+- Registered `CandidatePoseReview` as a six-second Remotion composition at 1600×1000.
+- Added `tests/candidate-pose-suite.test.js` to verify all pose joint names exist in both rigs, both IK endpoints are reachable without clamping, and no knee joint is falsely assumed.
+- Extended CI to render six pose frames and upload them as `candidate-rig-pose-qa`.
+
+### Validation status
+- The pre-change baseline was successful (40/40 in run `51836176527`).
+- This cycle's new test and render path have been committed, but no post-change CI result or pose PNGs are available yet at the time of this entry. No post-change test pass or visual deformation success is claimed.
+- The pose suite intentionally labels the leg test as whole-leg swing; it does not pretend to validate knee bending. IK math reachability tests do not prove the resulting hand overlaps the visible hand artwork; that still requires rendered review and pivot calibration.
+
+### Decision and next action
+1. Keep production character assets untouched.
+2. Inspect the new six-frame candidate pose artifact as soon as CI completes; reject any pose showing detached seams, implausible joint direction, clipped/overlapping hands or silhouette collapse.
+3. Calibrate shoulder/elbow/wrist pivots against the rendered artwork. Then split each leg into thigh and calf targets and add explicit knee pivots before walk-cycle testing.
+4. Continue Phase A only; the two-character quality gate remains NOT PASSED. No camera, lighting, backgrounds, effects or audio work.
+
+### Research note
+- Current public references reviewed this cycle include StandRig's validation methodology and Poseforge's versioned character-sheet/rig/pose workflow. They are reference material only; no external code or licensed assets were imported. See https://github.com/sayaka-aiart/StandRig/blob/main/docs/VALIDATION.md and https://github.com/wolfgangjblack/poseforge.
