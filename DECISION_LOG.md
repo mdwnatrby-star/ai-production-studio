@@ -243,3 +243,23 @@ The candidate manifests now point to their own candidate SVG assets. The male pi
 
 ### Research note
 - Current public references reviewed this cycle include StandRig's validation methodology and Poseforge's versioned character-sheet/rig/pose workflow. They are reference material only; no external code or licensed assets were imported. See https://github.com/sayaka-aiart/StandRig/blob/main/docs/VALIDATION.md and https://github.com/wolfgangjblack/poseforge.
+
+
+## 2026-12-26 visual QA addendum — first rig-driven candidate pose sheet inspected
+
+- Retrieved and opened all six PNGs from CI artifact `candidate-rig-pose-qa` (artifact ID `17931897639`, run `51998941005`). Unlike the earlier neutral artwork sheet, these frames are produced by the candidate rig engine through `applyCharacterPose`.
+- Neutral frame: both characters preserve their front-view artwork and hand fills. Female remains shorter/smaller in overall read than the male and has a compressed lower-body silhouette.
+- Elbow-flex frame: both characters' hands converge/collide in front of the waist; the pose is not acceptable as a natural independent arm action.
+- Shoulder-elevation frame: male arms spread without a clear elbow bend; female forearms fold inward and the arm/torso silhouette reads mechanically.
+- Two-bone reach frame: both arms visibly separate from the torso/shoulder silhouette, most severely on the female; the rendered IK solution is mathematically reachable but does not maintain convincing artwork continuity.
+- Whole-leg swing frame: both legs cross/rotate as single rigid pieces. This confirms the current rig cannot perform knee articulation or a credible walk cycle. The QA image explicitly labels the knee limitation rather than claiming a knee test.
+- Weight-shift frame: root/torso transforms apply, but the single-piece limbs remain visibly rigid. No deformation mesh is currently used by these candidate SVG groups.
+
+### Test correction
+- The first added pose-suite test run failed because the transform-format assertion contained an invalid over-escaped regular expression. The subsequent attempt retained the escaping defect. Replaced the fragile regex with direct string-prefix/substring checks in commit `359396d38d7f6978620772d4c7b45ca906331679`. The CI result for this correction is pending at the time of this entry.
+- Run `51998941005` successfully rendered and uploaded all six pose frames. The original pose-suite test run before adding the deeper engine-application assertion passed 42/42. Do not count the failed syntax-check run as a test pass.
+
+### Engineering decision
+- Do not calibrate the IK endpoint alone and call the arm solved: the actual failure is attachment continuity and pose composition. Rebuild arm attachment geometry/rig hierarchy so shoulder caps overlap the torso across rotations, calibrate elbow/wrist origins from visible landmarks, and constrain bilateral poses to avoid self-intersection.
+- Next structural blocker after arms: split each leg into thigh and calf artwork with a knee pivot; whole-leg rotation is insufficient for gait.
+- Continue Phase A. Art gate remains NOT PASSED; no production assets were replaced and no later production stages are opened.
