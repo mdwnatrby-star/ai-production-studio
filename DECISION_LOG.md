@@ -268,3 +268,33 @@ The candidate manifests now point to their own candidate SVG assets. The male pi
 ### Final test correction status — 2026-12-26
 - The first two runs after extending the pose tests failed because the transform assertion used an invalid over-escaped regex. This was a test-source syntax defect, not an engine failure. Replaced the regex assertion by a direct `startsWith("translate(")` and `includes(") rotate(")` check, then rewrote the test file cleanly in commit `be94fcb09df2ede0aa5fe9f7f82b8088c8bd8754`.
 - CI run `51999267542` on that commit reports engine-tests completed successfully: 42 tests, 42 passed, 0 failed. The Remotion render job is still in progress at the time of this addendum; its completion is not claimed.
+
+
+## 2026-12-27 — IK rest chains calibrated from candidate artwork pivots
+
+### Starting state and visual evidence
+- Inspected main at HEAD `3c93932e59017bc5a80303e41b8a2feb2c62b908`; read ROADMAP, DECISION_LOG, package.json, both candidate SVGs, both candidate rig manifests, pose suite, pose composition, SVG pose engine, and tests.
+- The package test command is `npm test` (`node --test tests/*.test.js`). The latest available completed baseline run for the previous pose suite was run `51998941005`, with engine tests and Remotion render successful.
+- Downloaded the actual `candidate-rig-pose-qa` artifact from run `51998941005`, extracted all six PNGs, and opened a contact sheet. The elbow-flex pose visibly collides both hands; raised-arm and reach poses show arm/torso continuity defects, especially on the female; the whole-leg swing confirms the legs are rigid single targets; weight shift leaves limbs rigid.
+
+### Diagnosis and measured correction
+- The IK rest configuration did not match the actual joint landmark geometry in the candidate rig. The previous upper/lower lengths and elbow rest angles were approximate rather than derived from the authored shoulder, elbow and wrist pivots.
+- Recomputed lengths and relative rest angles from the SVG rig pivot coordinates. Values are rounded to 0.001 coordinate units/degrees:
+  - Male: upper arm 220.127; forearm 144.222; shoulder rest angles left 107.447°, right 72.553°; relative elbow rest angles left -20.627°, right 20.627°.
+  - Female: upper arm left 148.772/right 149.164; forearm 123.406; shoulder rest angles left 112.946°, right 66.701°; relative elbow rest angles left -18.298°, right 18.651°.
+- Updated both candidate rig manifests and added automated tests asserting IK lengths and rest angles against the visible shoulder/elbow/wrist pivot coordinates.
+
+### Validation status
+- The new CI run for the updated rigs and regression tests is queued as run `52159414338` at the time of this entry. No post-calibration test or render result is claimed yet.
+- The inspected six-frame sheet is pre-calibration evidence. A fresh post-calibration pose sheet must be rendered and opened before judging whether the adjustment improved the arm poses.
+- This calibration fixes an objective rest-chain mismatch only. It does not solve the visible arm/torso seam gaps, bilateral hand collision, or rigid legs.
+
+### Decision
+1. Keep production character assets and production rigs unchanged.
+2. Keep Phase A active. The next visual check is the new six-frame sheet after calibrated rest chains.
+3. If seams remain broken, rebuild the shoulder/elbow overlap or mesh-deformation representation rather than merely tuning IK angles.
+4. Leg split into thigh/calf/knee remains open. No camera, lighting, backgrounds, effects or audio work.
+
+### Research reviewed this cycle
+- OpenBone 0.6.2 documents weighted meshes, free-form deformation and IK; MIT license: https://openbone.io/.
+- Ayatsuri2D documents mesh-based deformation, weighted bones and IK for layered art: https://github.com/Ayatsuri2D/ayatsuri_2d. Its license must be checked at the exact revision before any adoption; no code or asset was imported.
