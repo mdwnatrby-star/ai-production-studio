@@ -191,19 +191,19 @@
     "rightHand": {
       "shoulder": "armRight",
       "elbow": "forearmRight",
-      "length1": 151,
-      "length2": 132,
-      "restAngle1": 67,
-      "restAngle2": 41,
+      "length1": 149.164,
+      "length2": 123.406,
+      "restAngle1": 66.701,
+      "restAngle2": 18.651,
       "bendDirection": 1
     },
     "leftHand": {
       "shoulder": "armLeft",
       "elbow": "forearmLeft",
-      "length1": 151,
-      "length2": 132,
-      "restAngle1": 113,
-      "restAngle2": -41,
+      "length1": 148.772,
+      "length2": 123.406,
+      "restAngle1": 112.946,
+      "restAngle2": -18.298,
       "bendDirection": -1
     }
   },
