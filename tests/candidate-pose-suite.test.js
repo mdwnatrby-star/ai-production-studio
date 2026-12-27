@@ -36,3 +36,24 @@ for (const character of ["male","female"]) {
       character+": current rig must not claim knee articulation that is not modeled");
   });
 }
+
+
+for (const character of ["male","female"]) {
+  test(character+" IK rest calibration matches visible rig pivots",async()=>{
+    const rig=JSON.parse(await readFile(new URL("../characters/"+character+"/candidates/rig.json",import.meta.url),"utf8"));
+    const pair=(name)=>rig.joints[name].pivot;
+    const expected={
+      left:{shoulder:"armLeft",elbow:"forearmLeft",wrist:"handLeft"},
+      right:{shoulder:"armRight",elbow:"forearmRight",wrist:"handRight"}
+    };
+    const distance=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+    const angle=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
+    for(const [side,n] of Object.entries(expected)){
+      const s=pair(n.shoulder),e=pair(n.elbow),w=pair(n.wrist),chain=rig.ik[side+"Hand"];
+      assert.ok(Math.abs(chain.length1-distance(s,e))<0.01,character+" "+side+" upper-arm length must match pivot landmarks");
+      assert.ok(Math.abs(chain.length2-distance(e,w))<0.01,character+" "+side+" forearm length must match wrist pivot");
+      assert.ok(Math.abs(chain.restAngle1-angle(s,e))<0.01,character+" "+side+" shoulder rest angle must match artwork");
+      assert.ok(Math.abs(chain.restAngle2-(angle(e,w)-angle(s,e)))<0.01,character+" "+side+" elbow rest angle must be relative to upper arm");
+    }
+  });
+}
