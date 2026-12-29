@@ -298,3 +298,12 @@ The candidate manifests now point to their own candidate SVG assets. The male pi
 ### Research reviewed this cycle
 - OpenBone 0.6.2 documents weighted meshes, free-form deformation and IK; MIT license: https://openbone.io/.
 - Ayatsuri2D documents mesh-based deformation, weighted bones and IK for layered art: https://github.com/Ayatsuri2D/ayatsuri_2d. Its license must be checked at the exact revision before any adoption; no code or asset was imported.
+
+
+## 2026-12-29 — Calibration did not solve candidate deformation
+
+- Inspected the post-calibration CI artifact `candidate-rig-pose-qa` from run `52159471766` (artifact `17995442527`), including neutral, elbow-flex, shoulder-elevation, two-bone reach, whole-leg swing and weight-shift frames.
+- The latest CI run completed successfully: engine-tests and Remotion-render both succeeded. This is software/render pipeline validation, not an art-gate pass.
+- The new frames confirm that matching IK rest-chain measurements to rig pivot coordinates is necessary but insufficient. Hand collision and shoulder/upper-arm continuity failures remain; legs remain single rigid targets with no knee articulation.
+- Decision: do not perform another numeric IK-only adjustment. The next implementation must change the candidate artwork/rig representation so upper-arm/shoulder overlaps survive rotation and the two hands can occupy independent non-colliding pose regions. After that, split thigh and calf into separate targets with real knee pivots. Production art remains unchanged.
+- Gate status: NOT PASSED.
