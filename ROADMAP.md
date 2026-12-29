@@ -29,3 +29,14 @@ Camera, lighting, backgrounds, effects, audio and later roadmap work remain bloc
 - [ ] Re-render calibrated arm poses and verify shoulder/elbow seams, wrist endpoints and hand spacing remain continuous in both candidates.
 
 - [ ] Replace rigid arm-segment attachment with overlap/deformation geometry that preserves shoulder and elbow continuity under large rotations.
+
+
+## 2026-12-29 — Post-calibration candidate pose review
+
+- Rechecked `main` at `08fee3b0b9b55f1ad37685117950cda38d0b62d1`. The repository test command remains `npm test` (`node --test tests/*.test.js`).
+- Latest completed CI run for this HEAD: `52159471766`; both `engine-tests` and `remotion-render` completed successfully. The render job generated and uploaded the candidate pose artifact.
+- Retrieved artifact `candidate-rig-pose-qa` (ID `17995442527`) and opened all six PNG frames as a contact sheet. These frames were rendered after the 2026-12-27 IK rest-chain calibration.
+- Visual result: calibration did not remove the critical deformation defects. Elbow-flex still converges both hands in front of the body; raised-arm/reach poses still show disconnected or mechanically folded arm silhouettes, especially on the female; whole-leg swing still rotates each entire leg as one rigid piece; weight shift does not create natural limb articulation.
+- The neutral frame remains readable as two distinct stylized human-cartoon candidates, but the female is still substantially shorter and more compact in silhouette. This is not a turnaround review and does not establish production readiness.
+- No artwork or rig was replaced in this review. The post-calibration artifact is retained as evidence that pivot-length/angle calibration alone is insufficient.
+- Next highest task: rebuild candidate arm attachment/deformation geometry and prevent bilateral hand self-intersection; then split thigh/calf artwork with explicit knee pivots. Keep production assets untouched and Phase A active.
