@@ -40,3 +40,11 @@ Camera, lighting, backgrounds, effects, audio and later roadmap work remain bloc
 - The neutral frame remains readable as two distinct stylized human-cartoon candidates, but the female is still substantially shorter and more compact in silhouette. This is not a turnaround review and does not establish production readiness.
 - No artwork or rig was replaced in this review. The post-calibration artifact is retained as evidence that pivot-length/angle calibration alone is insufficient.
 - Next highest task: rebuild candidate arm attachment/deformation geometry and prevent bilateral hand self-intersection; then split thigh/calf artwork with explicit knee pivots. Keep production assets untouched and Phase A active.
+
+## 2026-12-30 — Female shoulder attachment experiment
+
+- Added pivot-local shoulder-cap overlap paths to both female upper-arm candidate groups. The caps share the upper-arm transform, so they rotate with the arm rather than remaining fixed to the torso.
+- Added a source-level regression test requiring both cap paths to remain inside their independently addressable upper-arm groups and use the candidate skin/clothing fill.
+- This is an isolated candidate-artwork experiment. Production artwork and production rigs are unchanged.
+- CI render and visual review are pending. Do not mark shoulder continuity as solved until the post-change raised-arm and reach frames are opened and inspected.
+- Next: inspect the rendered female arm poses; if the shoulder seam remains open, replace the rigid arm attachment with a continuous deformation mesh rather than adding further decorative overlap patches.
