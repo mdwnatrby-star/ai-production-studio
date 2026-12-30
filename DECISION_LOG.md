@@ -307,3 +307,12 @@ The candidate manifests now point to their own candidate SVG assets. The male pi
 - The new frames confirm that matching IK rest-chain measurements to rig pivot coordinates is necessary but insufficient. Hand collision and shoulder/upper-arm continuity failures remain; legs remain single rigid targets with no knee articulation.
 - Decision: do not perform another numeric IK-only adjustment. The next implementation must change the candidate artwork/rig representation so upper-arm/shoulder overlaps survive rotation and the two hands can occupy independent non-colliding pose regions. After that, split thigh and calf into separate targets with real knee pivots. Production art remains unchanged.
 - Gate status: NOT PASSED.
+
+## 2026-12-30 — Female shoulder overlap experiment
+
+- Re-opened the latest available candidate pose artifact from run 52159471766. In the elbow-flex and two-bone reach frames, the female upper-arm/torso junction visibly separates into a hinge-like wedge; the male upper-arm attachment is less severe. The elbow-flex frame also shows both hands converging near the body center.
+- Source inspection located the female upper-arm targets as pivot-translated groups whose artwork begins at the pivot with a narrow shoulder root. Under large rotation, the visible silhouette has insufficient overlap around the shoulder origin.
+- Added small pivot-local shoulder-cap paths to the female left and right upper-arm candidate groups. Because the paths are children of the existing arm targets, they inherit the same arm rotation. No production assets or production rigs were changed.
+- Added a regression test for the presence and pivot-local coordinates of both shoulder-cap paths.
+- The source-level test and new Remotion render have not yet been confirmed by completed CI at the time of this entry. This experiment is not yet a visual success claim.
+- Decision: retain the change only if CI passes and the new raised-arm/reach frames show a materially more continuous shoulder silhouette. Otherwise revert this candidate-only experiment and move to continuous mesh/deformation geometry. Phase A remains active; the character gate remains NOT PASSED.
