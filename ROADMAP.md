@@ -48,3 +48,12 @@ Camera, lighting, backgrounds, effects, audio and later roadmap work remain bloc
 - This is an isolated candidate-artwork experiment. Production artwork and production rigs are unchanged.
 - CI render and visual review are pending. Do not mark shoulder continuity as solved until the post-change raised-arm and reach frames are opened and inspected.
 - Next: inspect the rendered female arm poses; if the shoulder seam remains open, replace the rigid arm attachment with a continuous deformation mesh rather than adding further decorative overlap patches.
+
+
+## 2026-12-31 — Shoulder-cap regression matcher correction
+
+- Rechecked main at `9b6948eff958170c4bb389c588c0d0980b5e2c2e`. The 2026-12-30 shoulder-cap experiment produced candidate pose and production render artifacts, but all three engine-test runs for commits `56e3806`, `52e2fb8` and `9b6948e` failed. The latest run's Remotion render succeeded while engine-tests failed.
+- Retrieved and opened all six PNGs from candidate-rig-pose-qa artifact `18270326648` (run `52822102814`). The caps are visible in the raised-arm pose but do not establish continuous shoulder anatomy: the female upper arms still read as detached raised wedges. Elbow-flex still brings both hands together; the legs still rotate as rigid whole-leg targets. The neutral frame still shows the female candidate substantially shorter and more compact.
+- Source diagnosis: the new shoulder-cap test used over-escaped regular expressions (`[\\\\s\\\\S]` and `url\\\\(#c\\\\)`), so it searched for literal backslashes instead of whitespace/non-whitespace and literal parentheses. The SVG contains the expected paths and fills; the test matcher was defective.
+- Corrected the regex literals in `tests/character-redesign-candidates.test.js` in commit `ee9a6b1`. Post-fix CI is required before claiming the test suite is green.
+- Phase A remains active. The shoulder-cap experiment is not visually accepted as a solution. Next: verify the corrected test run, then replace rigid shoulder attachment with a continuous deformation representation; hand spacing and thigh/calf/knee articulation remain open.
