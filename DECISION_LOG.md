@@ -316,3 +316,12 @@ The candidate manifests now point to their own candidate SVG assets. The male pi
 - Added a regression test for the presence and pivot-local coordinates of both shoulder-cap paths.
 - The source-level test and new Remotion render have not yet been confirmed by completed CI at the time of this entry. This experiment is not yet a visual success claim.
 - Decision: retain the change only if CI passes and the new raised-arm/reach frames show a materially more continuous shoulder silhouette. Otherwise revert this candidate-only experiment and move to continuous mesh/deformation geometry. Phase A remains active; the character gate remains NOT PASSED.
+
+
+## 2026-12-31 — Shoulder-cap experiment review and CI matcher defect
+
+- Rechecked main after the 2026-12-30 commits. Runs `52822076744`, `52822097560` and `52822102814` all completed with overall failure: `remotion-render` succeeded, `engine-tests` failed. This contradicts the earlier unverified pending status; the latest three runs are not green.
+- Downloaded candidate-rig-pose-qa artifact `18270326648` from run `52822102814`, extracted and opened all six PNGs. The female shoulder caps rotate with the arm, but the reach pose still produces raised wedge-like upper arms and does not create a continuous shoulder/torso silhouette. Elbow-flex still converges the hands, and whole-leg swing still crosses rigid single-piece legs. The neutral view also confirms the female candidate remains much shorter/more compact than the male.
+- Inspected `tests/character-redesign-candidates.test.js` and the female candidate SVG. The new shoulder-cap assertions were over-escaped: the character-class matcher contained doubled backslashes, and the fill matcher likewise looked for literal backslashes before parentheses. The SVG source contains both expected cap paths and `fill="url(#c)"`; the failure is in the test regex, not proof that the paths are absent.
+- Corrected those regex literals in commit `ee9a6b1a2b1b86869a2e2938025a73469de2317d`. The follow-up CI result was not yet available when this entry was written.
+- Decision: keep the candidate-only cap experiment temporarily for controlled comparison, but do not call it a visual fix or promote it. If corrected CI passes, continue with a proper continuous shoulder deformation model rather than adding more cap patches. Keep production artwork/rigs untouched and Phase A active.
