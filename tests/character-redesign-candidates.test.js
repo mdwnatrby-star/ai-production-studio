@@ -56,8 +56,8 @@ for (const character of ["male", "female"]) {
 
 test("female candidate upper arms include pivot-local shoulder overlap caps", async () => {
   const svg = await read("../characters/female/candidates/character-redesign-v1.svg");
-  assert.match(svg, /<g id="arm-left-upper"[^>]*>[\\s\\S]*?<path id="arm-left-shoulder-cap" d="M0 0Q-35 -13/);
-  assert.match(svg, /<g id="arm-right-upper"[^>]*>[\\s\\S]*?<path id="arm-right-shoulder-cap" d="M0 0Q35 -13/);
-  assert.match(svg, /id="arm-left-shoulder-cap"[^>]*fill="url\\(#c\\)"/);
-  assert.match(svg, /id="arm-right-shoulder-cap"[^>]*fill="url\\(#c\\)"/);
+  assert.match(svg, /<g id="arm-left-upper"[^>]*>[\s\S]*?<path id="arm-left-shoulder-cap" d="M0 0Q-35 -13/);
+  assert.match(svg, /<g id="arm-right-upper"[^>]*>[\s\S]*?<path id="arm-right-shoulder-cap" d="M0 0Q35 -13/);
+  assert.match(svg, /id="arm-left-shoulder-cap"[^>]*fill="url\(#c\)"/);
+  assert.match(svg, /id="arm-right-shoulder-cap"[^>]*fill="url\(#c\)"/);
 });
