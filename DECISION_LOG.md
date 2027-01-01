@@ -325,3 +325,22 @@ The candidate manifests now point to their own candidate SVG assets. The male pi
 - Inspected `tests/character-redesign-candidates.test.js` and the female candidate SVG. The new shoulder-cap assertions were over-escaped: the character-class matcher contained doubled backslashes, and the fill matcher likewise looked for literal backslashes before parentheses. The SVG source contains both expected cap paths and `fill="url(#c)"`; the failure is in the test regex, not proof that the paths are absent.
 - Corrected those regex literals in commit `ee9a6b1a2b1b86869a2e2938025a73469de2317d`. The follow-up CI result was not yet available when this entry was written.
 - Decision: keep the candidate-only cap experiment temporarily for controlled comparison, but do not call it a visual fix or promote it. If corrected CI passes, continue with a proper continuous shoulder deformation model rather than adding more cap patches. Keep production artwork/rigs untouched and Phase A active.
+
+
+## 2027-01-01 — Candidate audit after regression matcher correction
+
+### Verified repository and CI state
+- Rechecked `main` HEAD `7cd3e9923145c7cb9e20068f0370079001fc2bca` and confirmed the repository test command in `package.json` is `npm test` → `node --test tests/*.test.js`.
+- GitHub Actions run `53026481394` for commit `ee9a6b1` completed successfully: `engine-tests` and `remotion-render` both passed.
+- Retrieved the real candidate artwork artifact `18355186840` and candidate pose artifact `18354079369`; opened the artwork PNG and all six pose frames.
+
+### Visual findings
+- Male candidate: stronger adult full-body proportion and clearer tailored clothing; still requires better continuous joint deformation and a full turnaround/detail sheet.
+- Female candidate: identity is distinguishable through hair, clothing and palette, but its full-body silhouette remains substantially shorter and more compact than the male. The broad upper torso/skirt and rigid narrow legs weaken anatomical balance.
+- Both candidates: the shoulder-cap overlay does not solve continuous shoulder anatomy. The pose suite visibly exercises arm and torso transforms, but whole-leg swing rotates one rigid leg target; it does not demonstrate knee flexion or a walk cycle. Reach and elbow-flex still need improved limb continuity and hand spacing.
+
+### Engineering decision
+- Do not treat the green CI result as an art or deformation pass. It verifies the corrected automated tests and render pipeline only.
+- Do not add more decorative shoulder patches. The current rig/SVG representation needs a genuine deformable or segmented limb model.
+- Preserve current candidate SVGs and rig manifests as comparison baselines. Build the next leg/knee experiment as isolated candidate assets with explicit thigh → calf/knee → foot hierarchy; add rendered knee-flexion, planted-foot and weight-transfer tests before considering replacement.
+- No production asset was replaced in this audit. Phase A and the two-character quality gate remain NOT PASSED.
